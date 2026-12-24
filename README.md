@@ -76,6 +76,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - Groove depth reference to be checked: 1.6 is taken as measured from the outer rim surface, not from the top of the rib. With the potted bay floor at 2.0, a 1.6 deep groove would leave only 0.4 where it crosses the bay, so the reference may be the rib top.
 - The port on the ribbed side has a standoff at each end. The tab-side one lines up with the hole in the notch of the large connector window on the cover side. The other lines up with a faint mark on the corroded cover side, about 46.6 away by photo. Spacing to be measured.
 - The long black piece beside the port is held by two Phillips screws in a second pair of standoffs, about 43 from the port's pair by photo. The cover side shows a faint mark at each one. All four are to be measured.
+- Photo IMG_8775 shows all four holes on the cover side. The two for the black piece still have screw ends in them, so they go right through. The layout matches the model (long side to short side 1.08). By the jaws the pairs read about 45 and 41.5 apart, but the jaws sit above the plate, so that is a few percent low. Caliper readings are still needed.
 - At the six holes the plate is 8.0 thick: a 4.0 pocket over a 4.0 floor. The rest is 12.8, so the grid ribs sit about 4.8 below the edge rail and the gearbox rim. Photos show that step. To be confirmed with a rail-to-rib reading.
 - Inside the gearbox recess, the ribs and the hub are all level with each other.
 - The brown residue in the round recess is grease, not a feature.
