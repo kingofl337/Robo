@@ -54,7 +54,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The 10-hole group threads are unconfirmed. M5 does not go in smoothly; 10-32 is the likely size.
 - The small cover screws are threaded and smaller than M3. 4-40 fits the 2.28 reading; not yet confirmed with a screw.
 - One pocket behind the long cover was measured at 6 mm. The model assumes the others behind that cover match.
-- The six holes behind the long cover have round seats cut into the pocket floor on the ribbed side, not raised bosses. Seat depth not measured.
+- The six holes behind the long cover have round seats cut into the pocket floor on the ribbed side, not raised bosses. They are 0.5 mm deep.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
 - Still needed: cover pocket depth (C6), round recess depth (C9), all threads.
