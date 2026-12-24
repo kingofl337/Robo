@@ -25,11 +25,12 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Bracket thickness | 13.01 |
 | Between neighboring tab holes, inside to inside | 56 |
 | Tab hole diameter | 5, not yet measured |
+| 10-hole group, first to fifth hole, inside to inside | 97.35 |
 
 ## Notes
 
 - The 10-hole group fits an even square grid, and the six tab holes are evenly spaced.
-- The part looks designed in inches: tab holes at 2.400 in (60.96 mm) and a 1.000 in (25.4 mm) 10-hole grid fit the photos. To be confirmed by caliper.
+- The part looks designed in inches: tab holes at 2.400 in (60.96 mm) and a 1.000 in (25.4 mm) 10-hole grid fit the photos. The 97.35 reading fits the 1 in grid if those holes are about 4.25 mm. Hole diameter still to be measured.
 - Overall length is about 623 from four caliper spans; the stitched photos give about 628.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
