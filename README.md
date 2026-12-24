@@ -34,6 +34,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Long cover seal groove width (B16) | 2.0 |
 | Small cover, round post | 8.6 diameter, 1.5 high |
 | Small cover, thin rib height | 1.3 |
+| Small cover, screw hole at the thread tips | 2.28 |
 | O-ring cross-section | 2 |
 | Tab hole diameter | 5, not yet measured |
 | 10-hole group, first to fifth hole, inside to inside | 97.35 |
@@ -45,6 +46,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - Overall length is about 623 from four caliper spans; the stitched photos give about 628.
 - The tabs slope on the back, with a flat round-ended notch around each hole. The notch floor meets the tip, so the tab is about 5.0 thick at the hole (see `photos/IMG_8767.jpg`).
 - The 10-hole group threads are unconfirmed. M5 does not go in smoothly; 10-32 is the likely size.
+- The small cover screws are threaded and smaller than M3. 4-40 fits the 2.28 reading; not yet confirmed with a screw.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
 - Still needed: cover pocket depth (C6), round recess depth (C9), all threads.
