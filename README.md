@@ -34,7 +34,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The 10-hole group fits an even square grid, and the six tab holes are evenly spaced.
 - The part looks designed in inches: tab holes at 2.400 in (60.96 mm) and a 1.000 in (25.4 mm) 10-hole grid fit the photos. The 97.35 reading fits the 1 in grid if those holes are about 4.25 mm. Hole diameter still to be measured.
 - Overall length is about 623 from four caliper spans; the stitched photos give about 628.
-- The tabs slope on the back, with a flat round-ended notch around each hole.
+- The tabs slope on the back, with a flat round-ended notch around each hole. The notch floor meets the tip, so the tab is about 5.0 thick at the hole (see `photos/IMG_8767.jpg`).
 - The 10-hole group threads are unconfirmed. M5 does not go in smoothly; 10-32 is the likely size.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
