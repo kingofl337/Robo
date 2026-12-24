@@ -21,7 +21,6 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Grid pocket depth (C2) | 11.5 |
 | Pocket depth behind the long cover | 6.0 |
 | Floor left in a pocket behind the long cover, measured through a hole | 4.8 |
-| Long cover recess depth (C6) | 2.2, calculated |
 | Total thickness (C1) | 13 |
 | Floor under the pockets (C3) | 1.5, calculated |
 | Lip height (F1) | 1.5, calculated |
@@ -40,6 +39,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Small cover, screw hole at the thread tips | 2.28 |
 | O-ring cross-section | 2 |
 | Gearbox recess depth, rim to floor (C9) | 9.6 |
+| Thickness through the hub at the large bore (C10) | 12.8 |
 | Large bore, diameter (A13) | 27.85 |
 | Collared bore in the round recess, diameter | 16.0 |
 | End bore, diameter | 19.0 |
@@ -56,7 +56,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The small cover screws are threaded and smaller than M3. 4-40 fits the 2.28 reading; not yet confirmed with a screw.
 - One pocket behind the long cover was measured at 6 mm. The model assumes the others behind that cover match.
 - The six holes behind the long cover have round seats cut into the pocket floor on the ribbed side, not raised bosses. They are 0.5 mm deep.
-- The ribs sit lower than the outer edge rail. The step has not been measured, and the pocket depths were taken from the rib tops.
+- The ribs sit lower than the outer edge rail. The step plus the long cover recess should total about 2.2 mm (13 - 6 - 4.8). The hub thickness suggests nearly all of that is the step. To be measured.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
 - Still needed: cover pocket depth (C6), all threads.
