@@ -30,7 +30,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Six-hole spacing along the plate | about 26 (48.82 plus hole diameter, halved; diameter to be measured) |
 | Six holes, across the plate, taken as inside edge to inside edge | 35.18 |
 | Six-hole spacing across the plate | about 38 (35.18 plus hole diameter; diameter to be measured) |
-| Total thickness (C1) | 13 |
+| Thickness outside the cover rib (C1) | 12.8 (reads 12.8 to 13 because the surface is pitted and bubbled) |
 | Floor under the pockets (C3) | 1.5, calculated |
 | Lip height (F1) | 1.5, calculated |
 | Rib thickness (C4) | 2.0 |
@@ -67,10 +67,10 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - One pocket behind the long cover was measured at 6 mm. The model assumes the others behind that cover match.
 - The six holes behind the long cover have round seats cut into the pocket floor on the ribbed side, not raised bosses. They are 0.5 mm deep.
 - Ribs and bosses are level with each other (checked by hand), taken to mean within each area: the grid, and the gearbox.
-- Cover side: a 1.7 wide rib runs along most of the inside of the long cover's O-ring groove, and the floor inside it is cut in. The rib is 1.2 high on both sides. The groove is 1.6 deep from the outer rim, so the rib top works out 0.4 below the rim and the floor 1.6 below it, level with the groove bottom. To be confirmed with a rim-to-floor reading.
+- Cover side: a 1.7 wide rib runs along most of the inside of the long cover's O-ring groove. It stands 1.2 above the surface on both sides, so the floor inside it is level with the outer rim. The plate is 12.8 thick there and 14.0 including the rib.
 - At the narrow end of the long cover, just past the connector window, the rib steps inward on both long sides. The channel between it and the outer rim is wider there than the usual 2.0. Width to be measured. See photo 20261224_204833.
-- Open question: at the large bore the plate is 12.8 to the cover floor and 14.0 to the top of the 1.2 rib, so it is thicker there than the 13 first taken as the total. The outer edge beside the gearbox should read 14.0 if the rib is level with the outer rim, or about 14.4 if the rib sits 0.4 below it. To be measured.
-- At the six holes the plate is 8.0 thick, rib top to cover side: a 4.0 pocket over a 4.0 floor. The edge rail is 13, so 5.0 is shared between the cover recess (1.6) and the step down from the rail to the grid ribs (about 3.4). Photos show that step around the grid. To be confirmed with a rail-to-rib reading.
+- Groove depth reference to be checked: 1.6 is taken as measured from the outer rim surface, not from the top of the rib.
+- At the six holes the plate is 8.0 thick: a 4.0 pocket over a 4.0 floor. The rest is 12.8, so the grid ribs sit about 4.8 below the edge rail and the gearbox rim. Photos show that step. To be confirmed with a rail-to-rib reading.
 - Inside the gearbox recess, the ribs and the hub are all level with each other.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
