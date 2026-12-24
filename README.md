@@ -19,6 +19,9 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Top-edge bracket pad, across the plate (A22) | 25.3, display hard to read |
 | Tab-side bracket pad (A23) | 28.81 |
 | Grid pocket depth (C2) | 11.5 |
+| Total thickness (C1) | 13 |
+| Floor under the pockets (C3) | 1.5, calculated |
+| Lip height (F1) | 1.5, calculated |
 | Rib thickness (C4) | 2.0 |
 | Tab thickness, at the rail (C5) | 11.5 |
 | Tab thickness, at the tip (C5) | 5.0 |
@@ -38,4 +41,4 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The 10-hole group threads are unconfirmed. M5 does not go in smoothly; 10-32 is the likely size.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
-- Still needed: total thickness (C1), cover pocket depth (C6), round recess depth (C9), all threads.
+- Still needed: cover pocket depth (C6), round recess depth (C9), all threads.
