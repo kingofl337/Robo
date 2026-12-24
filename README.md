@@ -31,6 +31,9 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Between neighboring tab holes, inside to inside | 56 |
 | Small square cover, pad width (B12) | 60.0 |
 | Long cover seal groove depth (B16) | 1.6 |
+| Long cover seal groove width (B16) | 2.0 |
+| Small cover, round post | 8.6 diameter, 1.5 high |
+| Small cover, thin rib height | 1.3 |
 | O-ring cross-section | 2 |
 | Tab hole diameter | 5, not yet measured |
 | 10-hole group, first to fifth hole, inside to inside | 97.35 |
