@@ -6,6 +6,16 @@ Printed templates and gauges for checking the side plate model against the real 
 
 Printer: 350 mm bed, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 to 4 walls, no supports, flat side down. Use a brim on the tab strip.
 
+## Everything on one plate
+
+`00-all-gauges-one-plate.step` holds every piece below except the calibration bar, with two each of the 2.9, 4.25 and 5.0 pins. That is 23 pieces, laid out for a 350 mm bed (about 342 x 344 mm).
+
+![One plate](one-plate.png)
+
+- Import it as one object, so the pieces keep their places. Center it on the bed and don't rotate or auto-arrange it.
+- Scale the whole object by the calibration values. The effect on the small gauges is under 0.15 mm.
+- There is no room for a brim. The smallest gap between pieces is 2.8 mm.
+
 ## Print order
 
 | File | Print | Checks | Scale |
