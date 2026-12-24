@@ -40,8 +40,14 @@ Let the bar cool, then measure outside to outside:
 - X 100: from the corner end to the step
 - Y 100: full length of the short leg
 
-Scale = nominal / measured, set separately for X and Y. Keep Z at 100%.
-Example: X reads 199.4, so set X to 200 / 199.4 = 100.30%.
+Printed walls also come out slightly fat, which adds a fixed amount to every outside length. Comparing the two X lengths cancels that out:
+
+- X scale = 100 / (X 200 - X 100)
+- Wall growth = X 100 - (X 200 - X 100)
+- Y scale = 100 / (Y 100 - wall growth)
+
+Results for the first print (PLA): X 200 = 199.82, X 100 = 99.99, Y 100 = 100.11.
+Wall growth is about 0.16 mm. **Use X 100.17%, Y 100.05%, Z 100%** for the pieces marked calibrated.
 
 Print the calibrated pieces in the same direction on the bed as the scale was worked out.
 
