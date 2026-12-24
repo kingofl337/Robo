@@ -31,6 +31,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Six holes, across the plate, taken as inside edge to inside edge | 35.18 |
 | Six-hole spacing across the plate | about 38 (35.18 plus hole diameter; diameter to be measured) |
 | Thickness outside the cover rib (C1) | 12.8 (reads 12.8 to 13 because the surface is pitted and bubbled) |
+| Square seat around the threaded hole, side to side | 26 |
 | Floor under the pockets (C3) | 1.5, calculated |
 | Lip height (F1) | 1.5, calculated |
 | Rib thickness (C4) | 2.0 |
