@@ -49,6 +49,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | O-ring cross-section | 2 |
 | Gearbox recess depth, rim to floor (C9) | 9.6 |
 | Thickness through the hub at the large bore (C10), hub top to the cover floor inside the rib | 12.8 |
+| Thickness at the large bore, hub top to the top of the cover-side rib | 14.0 |
 | Large bore, diameter (A13) | 27.85 |
 | Collared bore in the round recess, diameter | 16.0 |
 | End bore, diameter | 19.0 |
@@ -68,7 +69,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - Ribs and bosses are level with each other (checked by hand), taken to mean within each area: the grid, and the gearbox.
 - Cover side: a 1.7 wide rib runs along most of the inside of the long cover's O-ring groove, and the floor inside it is cut in. The rib is 1.2 high on both sides. The groove is 1.6 deep from the outer rim, so the rib top works out 0.4 below the rim and the floor 1.6 below it, level with the groove bottom. To be confirmed with a rim-to-floor reading.
 - At the narrow end of the long cover, just past the connector window, the rib steps inward on both long sides. The channel between it and the outer rim is wider there than the usual 2.0. Width to be measured. See photo 20261224_204833.
-- Open question: the 12.8 at the large bore was taken to the cover floor, which is about 1.6 below the outer rim. That puts the hub top about 14.4 above the rim face, more than the 13 total. Next check: total thickness at the outer edge beside the gearbox.
+- Open question: at the large bore the plate is 12.8 to the cover floor and 14.0 to the top of the 1.2 rib, so it is thicker there than the 13 first taken as the total. The outer edge beside the gearbox should read 14.0 if the rib is level with the outer rim, or about 14.4 if the rib sits 0.4 below it. To be measured.
 - At the six holes the plate is 8.0 thick, rib top to cover side: a 4.0 pocket over a 4.0 floor. The edge rail is 13, so 5.0 is shared between the cover recess (1.6) and the step down from the rail to the grid ribs (about 3.4). Photos show that step around the grid. To be confirmed with a rail-to-rib reading.
 - Inside the gearbox recess, the ribs and the hub are all level with each other.
 - The brown residue in the round recess is grease, not a feature.
