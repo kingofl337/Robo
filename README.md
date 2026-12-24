@@ -6,7 +6,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 
 - `photos/` - original photos, under the names they were sent with
 - `drawings/Sheet-*` - rough dimensioned sheets (not to scale)
-- `drawings/Composite-*` - both faces stitched flat from the photos, 50 mm grid. Provisional scale: lengths can be off by up to 4%, so do not cut from them
+- `drawings/Composite-*` - both faces stitched flat from the photos, 50 mm grid. Scale set from the tab holes: mostly within 2% of the calipers, up to 4% at the round end, so do not cut from them
 
 ## Measurements so far (mm, by calipers)
 
@@ -23,11 +23,14 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Outer wall thickness, top edge (C8) | 1.8 |
 | Length spans | 145.77, 176.08, 135.43, 182.93 |
 | Bracket thickness | 13.01 |
+| Between neighboring tab holes, inside to inside | 56 |
+| Tab hole diameter | 5, not yet measured |
 
 ## Notes
 
 - The 10-hole group fits an even square grid, and the six tab holes are evenly spaced.
-- Overall length is about 623 from four caliper spans, but the stitched photos come out 1 to 3% shorter. Unresolved.
+- The part looks designed in inches: tab holes at 2.400 in (60.96 mm) and a 1.000 in (25.4 mm) 10-hole grid fit the photos. To be confirmed by caliper.
+- Overall length is about 623 from four caliper spans; the stitched photos give about 628.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
 - Still needed: total thickness (C1), tab thickness (C5), cover pocket depth (C6), round recess depth (C9), all threads.
