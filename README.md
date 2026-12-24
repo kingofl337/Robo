@@ -47,8 +47,8 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Bracket thickness | 13.01 |
 | Between neighboring tab holes, inside to inside | 56 |
 | Small square cover, pad width (B12) | 60.0 |
-| Long cover seal groove depth (B16) | 1.6 |
-| Long cover seal groove width (B16) | 2.0 |
+| Long cover seal groove depth, from the outer plate surface (B16) | 1.6 |
+| Long cover seal groove width (B16) | 1.95 |
 | Small cover, round post | 8.6 diameter, 1.5 high |
 | Small cover, thin rib height | 1.3 |
 | Small cover, screw hole at the thread tips | 2.28 |
@@ -75,7 +75,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - Ribs and bosses are level with each other (checked by hand), taken to mean within each area: the grid, and the gearbox.
 - Cover side: a 1.7 wide rib runs along most of the inside of the long cover's O-ring groove. It stands 1.2 above the surface on both sides, so the floor inside it is level with the outer rim. The plate is 12.8 thick there and 14.0 including the rib.
 - At the narrow end of the long cover, just past the connector window, the rib steps inward on both long sides. The O-ring groove looks 2.0 wide there too, with a flat shelf between it and the rib (about 2.7 on the long sides and 1.4 at the end, scaled from the photo). To be measured. See photo 20261224_204833.
-- Groove depth reference to be checked: 1.6 is taken as measured from the outer rim surface, not from the top of the rib. With the potted bay floor at 2.0, a 1.6 deep groove would leave only 0.4 where it crosses the bay, so the reference may be the rib top.
+- The groove is confirmed at 1.6 deep from the outer plate surface. If the potted bay floor is 2.0 everywhere, only 0.4 would be left where the groove crosses it, so the metal behind the groove is probably thicker there, hidden by the potting. To be checked when the potting comes out.
 - The port on the ribbed side has a standoff at each end. The tab-side one lines up with the hole in the notch of the large connector window on the cover side. The other lines up with a faint mark on the corroded cover side, 45.64 away.
 - The long black piece beside the port is held by two Phillips screws in a second pair of standoffs, 42.5 from the port's pair. The cover side shows a faint mark at each one. All four are to be measured.
 - Photo IMG_8775 shows all four holes on the cover side. The two for the black piece still have screw ends in them, so they go right through. The layout matches the model (long side to short side 1.08).
