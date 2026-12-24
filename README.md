@@ -36,6 +36,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Small cover, thin rib height | 1.3 |
 | Small cover, screw hole at the thread tips | 2.28 |
 | O-ring cross-section | 2 |
+| Collared bore in the round recess, diameter | 16.0 |
 | Tab hole diameter | 5, not yet measured |
 | 10-hole group, first to fifth hole, inside to inside | 97.35 |
 
