@@ -1,6 +1,6 @@
-# Robot rebuild
+# MK1 rebuild
 
-Step 1: the corroded aluminum plate.
+Rebuilding a surplus MK1 robot. Step 1: the salt-corroded aluminum structural plate.
 
 Reverse-engineering a salt-corroded aluminum plate so a replacement can be machined, with every feature kept.
 
