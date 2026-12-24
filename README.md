@@ -20,6 +20,8 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Tab-side bracket pad (A23) | 28.81 |
 | Grid pocket depth (C2) | 11.5 |
 | Rib thickness (C4) | 2.0 |
+| Tab thickness, at the rail (C5) | 11.5 |
+| Tab thickness, at the tip (C5) | 5.0 |
 | Outer wall thickness, top edge (C8) | 1.8 |
 | Length spans | 145.77, 176.08, 135.43, 182.93 |
 | Bracket thickness | 13.01 |
@@ -32,6 +34,8 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The 10-hole group fits an even square grid, and the six tab holes are evenly spaced.
 - The part looks designed in inches: tab holes at 2.400 in (60.96 mm) and a 1.000 in (25.4 mm) 10-hole grid fit the photos. The 97.35 reading fits the 1 in grid if those holes are about 4.25 mm. Hole diameter still to be measured.
 - Overall length is about 623 from four caliper spans; the stitched photos give about 628.
+- The tabs slope on the back, with a flat round-ended notch around each hole.
+- The 10-hole group threads are unconfirmed. M5 does not go in smoothly; 10-32 is the likely size.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
-- Still needed: total thickness (C1), tab thickness (C5), cover pocket depth (C6), round recess depth (C9), all threads.
+- Still needed: total thickness (C1), cover pocket depth (C6), round recess depth (C9), all threads.
