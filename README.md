@@ -20,6 +20,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Tab-side bracket pad (A23) | 28.81 |
 | Grid pocket depth (C2) | 11.5 |
 | Edge pocket beside the gearbox, depth | 11.5 |
+| Long round-ended pocket on the tab side beside the gearbox, depth | 10.5 |
 | Plain pocket behind the long cover, depth | 5.85 (first read 6.0) |
 | Pocket with the six-hole seats behind the long cover, depth | 4.0 |
 | Floor left in a pocket behind the long cover, measured through a hole | 4.8 |
