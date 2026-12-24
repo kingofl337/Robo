@@ -20,6 +20,8 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Tab-side bracket pad (A23) | 28.81 |
 | Grid pocket depth (C2) | 11.5 |
 | Pocket depth behind the long cover | 6.0 |
+| Floor left in a pocket behind the long cover, measured through a hole | 4.8 |
+| Long cover recess depth (C6) | 2.2, calculated |
 | Total thickness (C1) | 13 |
 | Floor under the pockets (C3) | 1.5, calculated |
 | Lip height (F1) | 1.5, calculated |
