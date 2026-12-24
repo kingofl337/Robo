@@ -68,7 +68,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The six holes behind the long cover have round seats cut into the pocket floor on the ribbed side, not raised bosses. They are 0.5 mm deep.
 - Ribs and bosses are level with each other (checked by hand), taken to mean within each area: the grid, and the gearbox.
 - Cover side: a 1.7 wide rib runs along most of the inside of the long cover's O-ring groove. It stands 1.2 above the surface on both sides, so the floor inside it is level with the outer rim. The plate is 12.8 thick there and 14.0 including the rib.
-- At the narrow end of the long cover, just past the connector window, the rib steps inward on both long sides. The channel between it and the outer rim is wider there than the usual 2.0. Width to be measured. See photo 20261224_204833.
+- At the narrow end of the long cover, just past the connector window, the rib steps inward on both long sides. The O-ring groove looks 2.0 wide there too, with a flat shelf between it and the rib (about 2.7 on the long sides and 1.4 at the end, scaled from the photo). To be measured. See photo 20261224_204833.
 - Groove depth reference to be checked: 1.6 is taken as measured from the outer rim surface, not from the top of the rib.
 - At the six holes the plate is 8.0 thick: a 4.0 pocket over a 4.0 floor. The rest is 12.8, so the grid ribs sit about 4.8 below the edge rail and the gearbox rim. Photos show that step. To be confirmed with a rail-to-rib reading.
 - Inside the gearbox recess, the ribs and the hub are all level with each other.
