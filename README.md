@@ -38,6 +38,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | O-ring cross-section | 2 |
 | Large bore, diameter (A13) | 27.85 |
 | Collared bore in the round recess, diameter | 16.0 |
+| End bore, diameter | 19.0 |
 | Tab hole diameter | 5, not yet measured |
 | 10-hole group, first to fifth hole, inside to inside | 97.35 |
 
