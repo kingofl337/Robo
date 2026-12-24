@@ -26,7 +26,8 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Pocket with the six-hole seats behind the long cover, depth | 4.0 |
 | Floor left in the pocket with the six-hole seats, measured through a hole | 4.0 (first read 4.8) |
 | Thickness at the six holes, rib top to cover side | 8.0 |
-| Six-hole spacing along the plate, scaled from two photos | 25.4 (1.000 in) |
+| Six holes, hole 1 to hole 3 along the plate, taken as inside edge to inside edge | 48.82 |
+| Six-hole spacing along the plate | about 26 (48.82 plus hole diameter, halved; diameter to be measured) |
 | Total thickness (C1) | 13 |
 | Floor under the pockets (C3) | 1.5, calculated |
 | Lip height (F1) | 1.5, calculated |
