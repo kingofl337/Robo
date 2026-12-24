@@ -74,6 +74,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - Cover side: a 1.7 wide rib runs along most of the inside of the long cover's O-ring groove. It stands 1.2 above the surface on both sides, so the floor inside it is level with the outer rim. The plate is 12.8 thick there and 14.0 including the rib.
 - At the narrow end of the long cover, just past the connector window, the rib steps inward on both long sides. The O-ring groove looks 2.0 wide there too, with a flat shelf between it and the rib (about 2.7 on the long sides and 1.4 at the end, scaled from the photo). To be measured. See photo 20261224_204833.
 - Groove depth reference to be checked: 1.6 is taken as measured from the outer rim surface, not from the top of the rib. With the potted bay floor at 2.0, a 1.6 deep groove would leave only 0.4 where it crosses the bay, so the reference may be the rib top.
+- The port on the ribbed side has a standoff at each end. The tab-side one lines up with the hole in the notch of the large connector window on the cover side. The other lines up with a faint mark on the corroded cover side, about 46.6 away by photo. Spacing to be measured.
 - At the six holes the plate is 8.0 thick: a 4.0 pocket over a 4.0 floor. The rest is 12.8, so the grid ribs sit about 4.8 below the edge rail and the gearbox rim. Photos show that step. To be confirmed with a rail-to-rib reading.
 - Inside the gearbox recess, the ribs and the hub are all level with each other.
 - The brown residue in the round recess is grease, not a feature.
