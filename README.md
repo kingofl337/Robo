@@ -39,6 +39,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Small cover, thin rib height | 1.3 |
 | Small cover, screw hole at the thread tips | 2.28 |
 | O-ring cross-section | 2 |
+| Gearbox recess depth, rim to floor (C9) | 9.6 |
 | Large bore, diameter (A13) | 27.85 |
 | Collared bore in the round recess, diameter | 16.0 |
 | End bore, diameter | 19.0 |
@@ -58,4 +59,4 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The ribs sit lower than the outer edge rail. The step has not been measured, and the pocket depths were taken from the rib tops.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
-- Still needed: cover pocket depth (C6), round recess depth (C9), all threads.
+- Still needed: cover pocket depth (C6), all threads.
