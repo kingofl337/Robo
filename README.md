@@ -1,9 +1,12 @@
-# Corroded aluminum plate replacement
+# Robot rebuild
+
+Step 1: the corroded aluminum plate.
 
 Reverse-engineering a salt-corroded aluminum plate so a replacement can be machined, with every feature kept.
 
 - `photos/` - original photos, under the names they were sent with
-- `drawings/` - rough dimensioned sheets (not to scale)
+- `drawings/Sheet-*` - rough dimensioned sheets (not to scale)
+- `drawings/Composite-*` - both faces stitched flat from the photos, 50 mm grid. Provisional scale: lengths can be off by up to 4%, so do not cut from them
 
 ## Measurements so far (mm, by calipers)
 
@@ -23,6 +26,8 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 
 ## Notes
 
+- The 10-hole group fits an even square grid, and the six tab holes are evenly spaced.
+- Overall length is about 623 from four caliper spans, but the stitched photos come out 1 to 3% shorter. Unresolved.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
 - Still needed: total thickness (C1), tab thickness (C5), cover pocket depth (C6), round recess depth (C9), all threads.
