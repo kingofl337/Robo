@@ -33,7 +33,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Thickness outside the cover rib (C1) | 12.8 (reads 12.8 to 13 because the surface is pitted and bubbled) |
 | Plate thickness at the large connector window (floor of the potted bay), taken as without the rib | 2.0 |
 | Standoffs around the holes on the ribbed side of the potted bay, total height, taken as including the 2.0 floor | 5.25 |
-| Port standoffs, hole to hole, taken as center to center | 45.64 |
+| Port standoffs, center to center | 45.64 |
 | Port standoffs to the black piece's standoffs, scaled from photo IMG_8775 | about 42.3 |
 | Square seat around the threaded hole, side to side | 26 |
 | Threaded hole in the square seat, across the thread tips | 7.92 (fits 3/8-16, unconfirmed) |
