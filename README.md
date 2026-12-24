@@ -21,6 +21,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Grid pocket depth (C2) | 11.5 |
 | Edge pocket beside the gearbox, depth | 11.5 |
 | Long round-ended pocket on the tab side beside the gearbox, depth | 10.5 |
+| Angled pocket beside the gearbox, depth | 10.5 |
 | Plain pocket behind the long cover, depth | 5.85 (first read 6.0) |
 | Pocket with the six-hole seats behind the long cover, depth | 4.0 |
 | Floor left in a pocket behind the long cover, measured through a hole | 4.8 |
@@ -60,7 +61,7 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - One pocket behind the long cover was measured at 6 mm. The model assumes the others behind that cover match.
 - The six holes behind the long cover have round seats cut into the pocket floor on the ribbed side, not raised bosses. They are 0.5 mm deep.
 - All ribs and bosses on the ribbed side are on the same plane (checked by hand), so there is no step down to the grid ribs.
-- Open question: the plain pocket behind the long cover is 5.85 deep (first read as 6.0), and the floor in the next pocket, at the six holes, is 4.8 thick. That second pocket then measured 4.0 deep. 4.0 + 4.8 = 8.8, which is 4.2 short of the 13 total. Next check: how far the cover side is cut in there.
+- Open question: the plain pocket behind the long cover is 5.85 deep (first read as 6.0), and the floor in the next pocket, at the six holes, is 4.8 thick. That second pocket then measured 4.0 deep. 4.0 + 4.8 = 8.8, which is 4.2 short of the 13 total. The cover side can't be cut in 4.2 all over, because the angled pocket behind the same cover is 10.5 deep and would break through. Next check: full thickness at one of the six holes, rib top to cover side.
 - Inside the gearbox recess, the ribs and the hub are all level with each other.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
