@@ -29,6 +29,9 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Length spans | 145.77, 176.08, 135.43, 182.93 |
 | Bracket thickness | 13.01 |
 | Between neighboring tab holes, inside to inside | 56 |
+| Small square cover, pad width (B12) | 60.0 |
+| Long cover seal groove depth (B16) | 1.6 |
+| O-ring cross-section | 2 |
 | Tab hole diameter | 5, not yet measured |
 | 10-hole group, first to fifth hole, inside to inside | 97.35 |
 
