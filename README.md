@@ -56,7 +56,8 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The small cover screws are threaded and smaller than M3. 4-40 fits the 2.28 reading; not yet confirmed with a screw.
 - One pocket behind the long cover was measured at 6 mm. The model assumes the others behind that cover match.
 - The six holes behind the long cover have round seats cut into the pocket floor on the ribbed side, not raised bosses. They are 0.5 mm deep.
-- The ribs sit lower than the outer edge rail. The step plus the long cover recess should total about 2.2 mm (13 - 6 - 4.8). The hub thickness suggests nearly all of that is the step. To be measured.
+- All ribs and bosses on the ribbed side are on the same plane (checked by hand), so there is no step down to the grid ribs.
+- Open question: the pocket marked 1 behind the long cover is 6.0 deep, but the floor in the next pocket, at the six holes, is 4.8 thick. With 13 total thickness that second pocket should be about 8.2 deep. To be measured.
 - Inside the gearbox recess, the ribs and the hub are all level with each other.
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
