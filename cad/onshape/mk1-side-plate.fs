@@ -1,6 +1,8 @@
 FeatureScript 2641;
 import(path : "onshape/std/geometry.fs", version : "2641.0");
 
+// OUT OF DATE: made before the flatbed scans. Many holes and outlines are several millimeters off.
+//
 // MK1 side plate, drawn from sketches, extrudes, cuts and fillets.
 //
 // Origin: the ten-hole end is x = 0, the top edge (away from the tabs) is y = 0,

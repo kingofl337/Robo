@@ -1,5 +1,7 @@
 # MK1 side plate for Onshape
 
+**Out of date. Don't use this version yet.** It draws the plate from before the flatbed scans, with many holes and outlines several millimeters off. A new script will follow once the templates confirm the dimensions.
+
 `mk1-side-plate.fs` is an Onshape FeatureScript. It draws the plate from sketches, extrudes, cuts and fillets, with the dimensions editable in the feature dialog.
 
 ## Use it
