@@ -18,6 +18,8 @@ The first print of this template was drawn with the screws starting at 0 degrees
 
 ## 1. Questions plate, print next
 
+**Start with gauge A:** `00-gauge-A-and-sliders.step` has the gauge, its 28 bore slider and all three screw sliders. A uses one screw slider. The other two are for gauge C.
+
 `00-questions-one-plate-v2.step`: 14 pieces, about 250 x 175 mm.
 
 ![Questions plate](plate-questions.png)
