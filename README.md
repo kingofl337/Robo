@@ -32,7 +32,9 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 | Six-hole spacing across the plate, center to center (checked against the plate) | 38.1 |
 | Thickness outside the cover rib (C1) | 12.8 (reads 12.8 to 13 because the surface is pitted and bubbled) |
 | Plate thickness at the large connector window (floor of the potted bay), taken as without the rib | 2.0 |
-| Standoffs around the holes on the ribbed side of the potted bay, total height, taken as including the 2.0 floor | 5.25 |
+| Tall standoffs (port, black piece, screw tongue) on the ribbed side of the potted bay, total height, taken as including the 2.0 floor | 5.25 |
+| Low standoffs (three long cover screws, brass insert), total height | 4.25 |
+| Antenna hole at the end of the potted bay | flush with the floor, no standoff |
 | Port standoffs, center to center | 45.64 |
 | Port standoffs to the black piece's standoffs, center to center | 42.5 |
 | Square seat around the threaded hole, side to side | 26 |
