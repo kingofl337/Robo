@@ -6,7 +6,9 @@ Printer: 350 mm bed, PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, no supports, ev
 
 ## First: the gearbox rim template
 
-`00-rim-template-and-19-plug.step` holds `12-gearbox-rim-v4` (129 x 119 mm) and `23-plug-19-tall`. Ribbed side, lettering up. Put in the 27.85 plug, then the 16 plug, and look straight down through the small holes. Every screw hole should show whole.
+`00-rim-template-and-19-plug.step` holds `12-gearbox-rim-v5` (129 x 124 mm) and `23-plug-19-tall`. Ribbed side, lettering up. Put in the 27.85 plug, then the 16 plug, and look straight down through the small holes. Every screw hole should show whole.
+
+The ear reaches the 10-32 hole at the edge of the plate, 2.400 in from the 28 mm bore. A 10-32 screw should pass through the ear and start in the plate.
 
 Then push the tall 19 plug through the template into the 19 mm bore. It should drop in without force. The first 19 plug is too short to reach, because the bore sits 9.6 mm below the rim.
 
@@ -39,7 +41,7 @@ A reading is good to about 0.1 mm.
 
 ## 2. Templates plate
 
-`00-templates-one-plate-v4.step`: six templates and one 2.28 pin, about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
+`00-templates-one-plate-v4.step`: five templates and one 2.28 pin (the rim template is in its own file above), about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
 
 ![Templates plate](plate-templates.png)
 
@@ -49,7 +51,7 @@ A reading is good to about 0.1 mm.
 | `04-ten-hole-end-v2` | cover | two 4.25 pins |
 | `06-small-cover-v2` | cover | 7.92 pin and a 2.28 pin |
 | `08-gearbox-end-v2` | cover | 27.85 plug and a 2.28 pin |
-| `12-gearbox-rim-v4` | ribbed | 27.85 plug and 16 plug, then the tall 19 plug as a check |
+| `12-gearbox-rim-v5` | ribbed | 27.85 plug and 16 plug, then the tall 19 plug as a check |
 | `13-tab-strip-v2` | ribbed | two 5.0 pins |
 
 ## Still good from the first set
