@@ -120,3 +120,5 @@ Zero points along the plate to the round end, and angles grow toward the edge aw
 | Four screws about the 19 mm bore | 35 and 130 degrees either side of the line from the 28 mm bore, within 0.2 | the same, on a circle of about 1.465 in |
 
 Two cover screws (90.8 and 270.8) were not measured in the scans, and three more were read poorly.
+
+The model now draws the gearbox cover screws starting at 0 degrees. The scanned part has them turned about 0.8 degrees, which is about 0.8 mm at each screw (`drawings/MK1-screw-offset.png`). The rim template still has the scanned 0.8. One setting in the model, "Gearbox cover screws, turn", changes it. To be settled on the real cover before cutting.
