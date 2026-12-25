@@ -22,6 +22,10 @@ The first print of this template was drawn with the screws starting at 0 degrees
 
 ![Gauge A in use](gauge-A-in-use.png)
 
+**Next:** `00-gauges-B-C-D-F-G.step`, about 238 x 129 mm. Gauge C uses the two spare sliders from the gauge A print. E is left out, because the rim template already checked that circle.
+
+![Gauges B, C, D and F in use](gauges-B-C-D-F-in-use.png)
+
 `00-questions-one-plate-v2.step`: 14 pieces, about 250 x 175 mm.
 
 ![Questions plate](plate-questions.png)
@@ -42,6 +46,8 @@ Gauges A to D: set the cones in the holes, then stand the matching slider in the
 | G | cover | Six-hole size | 4.0 mm, less 0.1 for each step still showing |
 
 A reading is good to about 0.1 mm.
+
+**Readings so far, 25 December:** gauge A read 0 in both windows.
 
 ## 2. Templates plate
 

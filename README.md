@@ -128,3 +128,5 @@ Bolt circles in the model: ten gearbox cover screws on 4.350 in, the two beside 
 ### Test result, 25 December
 
 The gearbox rim template (`12-gearbox-rim-v5`) with the tall 19 mm plug came out nearly perfect on the plate. That supports the bolt circles, the 0.8 degree turn and the three bore positions. What was slightly off is still to be noted.
+
+Gauge A read 0 in both windows. The long cover screw rows are 66.42 mm apart, within about 0.1 mm, and the 28 mm bore is in line with the screw nearest to it. That confirms the scale across the plate, which had been the biggest open question. The rows are not at 2.600 or 2.625 in.
