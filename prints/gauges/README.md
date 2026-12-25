@@ -8,7 +8,7 @@ Printer: 350 mm bed, PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, no supports, ev
 
 `00-rim-template-and-19-plug.step` holds `12-gearbox-rim-v5` (129 x 124 mm) and `23-plug-19-tall`. Ribbed side, lettering up. Put in the 27.85 plug, then the 16 plug, and look straight down through the small holes. Every screw hole should show whole.
 
-The ear reaches the 10-32 hole at the edge of the plate, 2.400 in from the 28 mm bore. A 10-32 screw should pass through the ear and start in the plate.
+The ear reaches the hole at the edge of the plate, 2.400 in from the 28 mm bore. The ear's hole is 5.1 mm and the plate's hole should show centered in it. The thread is not confirmed. 10-32 is only a working guess.
 
 Then push the tall 19 plug through the template into the 19 mm bore. It should drop in without force. The first 19 plug is too short to reach, because the bore sits 9.6 mm below the rim.
 
