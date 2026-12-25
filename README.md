@@ -105,3 +105,18 @@ The plate was drawn in inches. Positions along it are measured from the center o
 Not round yet: the 16 and 19 mm bores, the end bore screws, the low standoffs and two rim screws at the 16 mm bore.
 
 Earlier readings now explained: 120.33 is the height at the flare beside the round end, and the straight body is 119.4. The tab tips are at 128.9, not 129.8, which had been added up from other readings. The rim screw circle is 4.35 in, not 4.5.
+
+### Angles about the 28 mm bore
+
+Zero points along the plate to the round end, and angles grow toward the edge away from the tabs. See `drawings/MK1-bore-angles.png`.
+
+| Feature | Scan | Likely design |
+|---|---|---|
+| Gearbox cover screws | seven clean readings, 30 degrees apart within 0.15, all turned 0.6 to 0.9 | 12 at 30 degrees, turned about 0.8 |
+| Ten of those screws | radius 2.176 in | 4.350 in circle |
+| The two beside the 16 mm bore | radius 2.411 and 2.406 in | same angles, moved out to clear the bore |
+| 16 mm bore | 195.9 degrees, radius 1.985 in | midway between those two screws (195.8) |
+| 19 mm bore | 344.9 degrees, radius 1.147 in | 15 degrees below the center line |
+| Four screws about the 19 mm bore | 35 and 130 degrees either side of the line from the 28 mm bore, within 0.2 | the same, on a circle of about 1.465 in |
+
+Two cover screws (90.8 and 270.8) were not measured in the scans, and three more were read poorly.
