@@ -1,48 +1,50 @@
 # MK1 plate check gauges
 
-**Out of date.** These were made before the flatbed scans, and most of the photo-placed holes in them are wrong. New ones will follow.
+Printed gauges for checking the side plate model against the real plate. STEP files, millimeters, true size. Positions come from the [flatbed scans](../../scans); the drawing is `drawings/MK1-design-dimensions.pdf`. None of the `-v2` pieces has been test printed yet.
 
-Printed templates and gauges for checking the side plate model against the real plate. STEP files, millimeters, true size.
+Printer: 350 mm bed, PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, no supports, every piece flat as it sits in the file. Scale X 100.17%, Y 100.05%, Z 100% (from the calibration bar). Import each plate file as one object and don't rotate or auto-arrange it.
 
-![All pieces](overview.png)
+## 1. Questions plate, print first
 
-Printer: 350 mm bed, PLA, 0.4 mm nozzle, 0.2 mm layers, 3 to 4 walls, no supports, flat side down. Use a brim on the tab strip.
+`00-questions-one-plate-v2.step`: 14 pieces, about 250 x 175 mm.
 
-## Everything on one plate
+![Questions plate](plate-questions.png)
 
-`00-all-gauges-one-plate.step` holds every piece below except the calibration bar, with two each of the 2.9, 4.25 and 5.0 pins. That is 23 pieces, laid out for a 350 mm bed (about 342 x 344 mm).
+Gauges A to D: set the cones in the holes, then stand the matching slider in the hole that shows through the window. The longest line on each part is 0. Find the pair of lines that match best and count lines from 0. Each line is 0.1 mm, plus toward the + mark.
 
-![One plate](one-plate.png)
-
-- Import it as one object, so the pieces keep their places. Center it on the bed and don't rotate or auto-arrange it.
-- Scale the whole object by the calibration values. The effect on the small gauges is under 0.15 mm.
-- There is no room for a brim. The smallest gap between pieces is 2.8 mm.
-
-## Print order
-
-| File | Print | Checks | Scale |
+| Gauge | Side | Question | Reading |
 |---|---|---|---|
-| `01-calibration-bar` | 1 | The printer itself. Print first. | 100% |
-| `02-middle` | 1 | Cover side: six holes, port and black-piece standoffs, cover screws, large window | calibrated |
-| `03-pin-2.9` | 2 | Locates `02-middle` in the six holes | 100% |
-| `04-ten-hole-end` | 1 | Cover side: ten-hole grid, antenna and edge holes | calibrated |
-| `05-pin-4.25` | 2 | Locates `04-ten-hole-end` | 100% |
-| `06-small-cover` | 1 | Cover side: small cover screws and window. Sits inside `04-ten-hole-end` | calibrated |
-| `07-pin-7.92` | 1 | Locates `06-small-cover` in the large threaded hole | 100% |
-| `08-gearbox-end` | 1 | Cover side: bores, cover screws, end-bore screws | calibrated |
-| `09-plug-27.85` | 1 | Locates `08-gearbox-end` and `12-gearbox-rim` in the large bore | 100% |
-| `10-plug-16` | 1 | Lines up the templates at the 16 mm bore. Marks show any error in bore distance | 100% |
-| `11-plug-19` | 1 | End bore size | 100% |
-| `12-gearbox-rim` | 1 | Ribbed side: gearbox rim screws and bores | calibrated |
-| `13-tab-strip` | 1 | Ribbed side: six tab holes, 12 in overall | calibrated |
-| `14-pin-5.0` | 2 | Locates `13-tab-strip` | 100% |
-| `15-depth-4.0-and-4.8` | 1 | Six-hole pocket depth, rail to grid rib step | 100% |
-| `16-depth-5.85-and-9.6` | 1 | Plain pocket depth, gearbox depth | 100% |
-| `17-depth-10.5-and-11.5` | 1 | Pocket depths beside the gearbox and at the edge | 100% |
-| `18-groove-and-rib` | 1 | O-ring groove 1.95 x 1.6, rib 1.7 x 1.2 | 100% |
-| `19-thickness` | 1 | 8.0, 12.8 edge, 14.0 over the rib | 100% |
-| `20-corner-radius-stick` | 1 | Pocket corner radius: 3.175 and one size either side | 100% |
-| `21-pin-2.28` | 1 | Cover screw holes. Fragile, print a spare | 100% |
+| A, small window | cover | Distance between the long cover screw rows | 0 = 66.42 mm, -4 = 2.600 in, +2 to +3 = 2.625 in |
+| A, large window | cover | Is the 28 mm bore in line with its screw? | 0 = yes |
+| B, along | cover | Six-hole spacing, over two spaces | 0 = 26.16 mm, -3 = 26.00 mm |
+| B, across | cover | Six-hole spacing across | 0 = 38.10 mm |
+| C, 45.64 | cover | Port holes | 0 = 45.64 mm, +3 to +4 = 46.0 mm |
+| C, 42.50 | cover | Port to black cover holes | 0 = 42.50 mm |
+| D | ribbed | 28 mm bore to the nearest tab hole | 0 = 117.33 mm |
+| E | ribbed | Rim screw circle. Turns on the 27.85 plug | The end whose hole centers is right: A 4.350 in, B 4.500 in |
+| F | cover | End bore screws. Turns on the 19 plug | Center one, and the other three should center too |
+| G | cover | Six-hole size | 4.0 mm, less 0.1 for each step still showing |
+
+A reading is good to about 0.1 mm.
+
+## 2. Templates plate
+
+`00-templates-one-plate-v2.step`: six templates and one 2.28 pin, about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
+
+![Templates plate](plate-templates.png)
+
+| Template | Side | Locate with |
+|---|---|---|
+| `02-middle-v2` | cover | two 2.28 pins |
+| `04-ten-hole-end-v2` | cover | two 4.25 pins |
+| `06-small-cover-v2` | cover | 7.92 pin and a 2.28 pin |
+| `08-gearbox-end-v2` | cover | 27.85 plug and a 2.28 pin |
+| `12-gearbox-rim-v2` | ribbed | 27.85 plug and a 2.28 pin |
+| `13-tab-strip-v2` | ribbed | two 5.0 pins |
+
+## Still good from the first set
+
+Pins 05, 07, 14 and 21, plugs 09 to 11, depth gauges 15 to 17, 18 groove and rib, 19 thickness, 20 corner radius and 22 spacing plugs. The first templates and the 2.9 pin were removed, because their hole positions came from stitched photos.
 
 ## Calibration
 
