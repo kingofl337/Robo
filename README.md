@@ -124,3 +124,7 @@ Two cover screws (90.8 and 270.8) were not measured in the scans, and three more
 The gearbox cover screws are turned 0.8 degrees in the model. A printed template drawn at 0 degrees showed every hole off to the same side, by about 0.86 degrees on average from video, against 0.79 in the scans (`drawings/MK1-screw-offset.png`, `drawings/MK1-rim-template-holes.png`).
 
 Bolt circles in the model: ten gearbox cover screws on 4.350 in, the two beside the 16 mm bore on 4.815 in, and the four around the 19 mm bore on 1.465 in, at 35 and 130 degrees either side of the line from the 28 mm bore. That line is set to 15 degrees.
+
+### Test result, 25 December
+
+The gearbox rim template (`12-gearbox-rim-v5`) with the tall 19 mm plug came out nearly perfect on the plate. That supports the bolt circles, the 0.8 degree turn and the three bore positions. What was slightly off is still to be noted.
