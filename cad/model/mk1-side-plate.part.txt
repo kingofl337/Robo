@@ -1,0 +1,403 @@
+partdown 3
+part "Side plate" {
+  material "6061-T6"
+  color "#a9a79f"
+  made by machine then drill then coat
+  or made by machine, material "7075-T7351" (density: 2810 kg/m3)
+
+  // 12.8 mm measured from the hub to the cover face, and 14.0 mm over the raised rib. The outer edge reads up to 13 mm where the metal has swollen with corrosion.
+  param thick = 12.8 mm in 12..14 mm "Plate thickness, without the raised rib"
+  param pocket_depth = 11.5 mm in 9..12 mm "Pocket depth"
+  // The middle grid area sits below the rails: 12.8 mm at the rail less 8 mm measured at the six holes.
+  param grid_drop = 4.8 mm in 0.5..6 mm "Grid ribs, height below the rail"
+  param seat_pocket_depth = 4 mm in 3..5 mm "Six-hole pockets, depth from the grid ribs"
+  param plain_pocket_depth = 5.85 mm in 5..6.2 mm "Plain pockets behind the long cover, depth from the grid ribs"
+  param end_pocket_depth = 10.5 mm in 9..11 mm "Pockets beside the round end and along the tab-side rail, depth"
+  // rough: the scans give 26.16 mm (1.030 inches). To be confirmed on the part; 26.00 is the other likely size.
+  param six_pitch = 26.16 mm in 25.4..26.5 mm "Six-hole spacing along the plate"
+  // rough: two holes measured 35.18 mm apart, edge to edge, so this too depends on the hole size.
+  // rough: hole size worked out from edge-to-edge readings and photos, not measured.
+  param six_hole_d = 3.2 mm in 2..4 mm "Six holes"
+  param six_across = 38.1 mm in 37..39 mm "Six-hole spacing across the plate"
+  param seat_size = 26 mm in 24..28 mm "Square sensor seat, side to side"
+  // Measured across the thread tips. It fits a 3/8-16 thread, which is not confirmed.
+  param seat_hole_d = 7.92 mm in 7.5..9 mm "Threaded hole in the square seat"
+  param seat_cut = 0.5 mm in 0.2..2 mm "Seat depth around the six holes"
+  // rough: not measured. The long cover's seal groove is deeper than the floor of a full-depth pocket, so pockets over a groove are drawn shallower.
+  // Measured at the edge of the large connector window, not counting the raised rib.
+  param bay_floor = 2 mm in 1.5..4 mm "Potted bay floor"
+  // Measured, and taken to include the bay floor.
+  param standoff_top = 5.25 mm in 4..7 mm "Standoffs in the potted bay, height above the cover face"
+  // The long cover screws and the brass insert sit on standoffs 1 mm lower than the rest.
+  param low_standoff_top = 4.25 mm in 3..7 mm "Low standoffs, height above the cover face"
+  // Measured, center to center.
+  param port_spacing = 45.64 mm in 44..49 mm "Standoff spacing at the port"
+  // Measured, center to center.
+  param port_pair_gap = 42.5 mm in 40..46 mm "Port standoffs to the black cover standoffs"
+  // rough: the standoffs' width is a guess.
+  param standoff_d = 6 mm in 4.5..9 mm "Standoff diameter"
+  param seal_floor = 3.6 mm in 3..6 mm "Floor over the seal grooves"
+  param tab_pitch = 2.4 inch in 2.3..2.5 inch "Tab hole spacing"
+  param tab_hole_d = 5 mm in 4.5..5.5 mm "Tab holes"
+  param grid_pitch = 1 inch in 0.95..1.05 inch "Ten-hole grid spacing"
+  param grid_hole_d = 4.25 mm in 3.5..5 mm "Ten-hole grid holes"
+  // The scans show this pattern turned 0.8 degrees on the real plate. It is set to 0 on the assumption that the drawing started on the center line.
+  param rim_turn = 0 deg in 0..1.2 deg "Gearbox cover screws, turn"
+  param rim_circle = 4.35 inch in 4.3..4.4 inch "Gearbox cover screws, bolt circle"
+  // The two screws beside the 16 mm bore. On the main circle they would land on the seal groove.
+  param rim_outer_circle = 4.815 inch in 4.78..4.85 inch "Two screws by the 16 mm bore, bolt circle"
+  param end_circle = 1.465 inch in 1.44..1.49 inch "Screws around the 19 mm bore, bolt circle"
+  param cover_screw_d = 2.28 mm in 2..2.6 mm "Cover screw holes"
+  // rough: 1.6 mm is taken from the cover face. If it was measured from the top of the raised rib, the groove is only 0.4 mm deep.
+  param groove_depth = 1.6 mm in 1..2 mm "Seal groove depth"
+  param long_groove_width = 1.95 mm in 1.8..3 mm "Long cover seal groove width"
+  // rough: scaled from photos. Around the connector end the rib steps inward, which leaves a flat shelf beside the groove.
+  param shelf_side = 2.9 mm in 0.5..4 mm "Shelf at the connector end, long sides"
+  param shelf_end = 1.45 mm in 0.5..3 mm "Shelf at the connector end, across the end"
+  // The rib is raised above the cover face. Its width and height are measured.
+  param cover_rib_width = 1.7 mm in 1..2.5 mm "Raised rib beside the long cover groove, width"
+  param cover_rib_height = 1.2 mm in 0.5..1.6 mm "Raised rib beside the long cover groove, height"
+  // rough: read from the scans.
+  param groove_width = 2.7 mm in 2.2..3 mm "Seat ring groove width"
+  param post_d = 8.6 mm in 8..9 mm "Post diameter in the small cover"
+  param post_height = 1.5 mm in 1..2 mm "Post height in the small cover"
+  param rib_height = 1.3 mm in 0.8..1.5 mm "Rib height in the small cover"
+  // Bore sizes as measured on a worn part, not yet the final fits.
+  param large_bore_d = 27.85 mm in 27..31 mm "Large bore"
+  param small_bore_d = 16 mm in 15..18 mm "Collared bore"
+  param end_bore_d = 19 mm in 18..20 mm "End bore"
+  param gear_depth = 9.6 mm in 8..10.5 mm "Round recess depth"
+  // rough: scaled from photos.
+  param rib_width = 0.0625 inch in 0.04..0.1 inch "Recess rib width"
+  // The plate was milled. Clear corners in the photos match a 1/4 inch end mill with a 1/32 inch corner radius.
+  param cutter_r = 0.125 inch in 0.06..0.19 inch "Pocket corner radius"
+  param floor_r = 0.03125 inch in 0.01..0.06 inch "Rounding where walls meet floors"
+  let deep_floor = thick - pocket_depth
+  let grid_top = thick - grid_drop
+  let gear_floor = thick - gear_depth
+  let bore_at = [563.07 mm, 65.51 mm]
+  let small_bore_at = [514.60 mm, 79.35 mm]
+  let end_bore_at = [591.211 mm, 73.050 mm]
+  let seat_at = [55.10 mm, 65.90 mm]
+  // The first tab hole.
+  let tab_at = [156.67 mm, 124.20 mm]
+
+  let outer = formula(grow, is: offset(path([71.12 mm, 0], line([566.44 mm, 0]), line([592.28 mm, 14.92 mm]), arc([540.47 mm, 119.38 mm], through: [621.49 mm, 65.51 mm]), line([37.45 mm, 119.38 mm]), arc([0, 81.93 mm], through: [10.97 mm, 108.41 mm]), line([0, 71.12 mm]), arc([71.12 mm, 0], through: [20.83 mm, 20.83 mm])), grow))
+
+  // The ten-hole grid, 17 to 21 inches from the large bore.
+  let ten = grid(center: [80.47 mm, 30.97 mm], count: [5, 2], step: [grid_pitch, grid_pitch])
+
+  // The plate, with its long rail edge along the top and the round end at the right.
+  sketch plate_plan on xy {
+    body = path([71.12 mm, 0], line([566.44 mm, 0]), line([592.28 mm, 14.92 mm]), arc([540.47 mm, 119.38 mm], through: [621.49 mm, 65.51 mm]), line([37.45 mm, 119.38 mm]), arc([0, 81.93 mm], through: [10.97 mm, 108.41 mm]), line([0, 71.12 mm]), arc([71.12 mm, 0], through: [20.83 mm, 20.83 mm]))
+    ear = polygon([[-15.70 mm, 116 mm], [15.70 mm, 116 mm], [15.70 mm, 119.38 mm], [5.10 mm, 128.86 mm], [-5.10 mm, 128.86 mm], [-15.70 mm, 119.38 mm]])
+    outline = body + repeat(ear, at: row(from: [156.67 mm, 0], to: [156.67 mm + 5 * tab_pitch, 0], count: 6))
+  }
+  plate = extrude(plate_plan, thick)
+  tab_roots = fillet(edges(plate, vertical, concave), 0.5 inch)
+
+  // The tabs sit below the rail face, which leaves the lip along the rail. The step line is measured from the scans.
+  sketch lip_plan on xy(thick) { band = rect(377 mm, 14 mm, center: [310.5 mm, 124.6 mm]) }
+  lip_step = cut(lip_plan, depth: thick - 11.5 mm)
+
+  // The cover face runs level a little way onto each tab, then slopes at 45 degrees, which leaves the tip 5 mm thick.
+  sketch slope_plan on yz(500 mm) { wedge = polygon([[122.36 mm, 0], [136.36 mm, 14 mm], [136.36 mm, -2 mm], [122.36 mm, -2 mm]]) }
+  tab_slope = cut(slope_plan, depth: 480 mm)
+
+  // A flat notch around each tab hole seats the screw. Its width is measured from the scans.
+  sketch notch_plan on xy(6.5 mm) {
+    notches = repeat(slot(from: [0, 124.20 mm], to: [0, 140 mm], width: 0.375 inch), at: row(from: [156.67 mm, 0], to: [156.67 mm + 5 * tab_pitch, 0], count: 6))
+  }
+  tab_notches = cut(notch_plan, depth: 8 mm)
+
+  // The middle grid area, sunk below both rails. The two tongues at mid length stay at rail height.
+  // The outline is measured from the scans. The ribs mirror about a line 10.000 inches from the large bore.
+  sketch sunk_plan on xy(thick) {
+    sunk = offset(offset(polygon([[141.40 mm, 10.50 mm], [301.31 mm, 10.50 mm], [301.31 mm, 26.00 mm], [316.83 mm, 26.00 mm], [316.83 mm, 10.50 mm], [476.50 mm, 10.50 mm], [476.50 mm, 105.88 mm], [316.83 mm, 105.88 mm], [316.83 mm, 90.57 mm], [301.31 mm, 90.57 mm], [301.31 mm, 105.88 mm], [141.40 mm, 105.88 mm]]), -cutter_r), cutter_r)
+  }
+  sunk_grid = cut(sunk_plan, depth: grid_drop)
+
+  // Full-depth lightening pockets on the ribbed face.
+  // Outlines are measured from the scans, with 0.27 mm allowed for the worn edges.
+  sketch deep_plan on xy(thick) {
+    tab_slot_1 = rect(14.00 mm, 10.05 mm, center: [92.40 mm, 112.57 mm], corner: cutter_r)
+    tab_slot_2 = rect(33.80 mm, 8.85 mm, center: [126.10 mm, 111.97 mm], corner: cutter_r)
+    tab_slot_3 = rect(35.10 mm, 8.85 mm, center: [170.85 mm, 111.97 mm], corner: cutter_r)
+    tab_slot_4 = rect(38.70 mm, 8.85 mm, center: [217.35 mm, 111.97 mm], corner: cutter_r)
+    tab_slot_5 = rect(38.60 mm, 8.85 mm, center: [257.80 mm, 111.97 mm], corner: cutter_r)
+    edge_slot_1 = rect(51.95 mm, 7.30 mm, center: [179.12 mm, 5.45 mm], corner: cutter_r)
+    edge_slot_2 = rect(59.10 mm, 7.30 mm, center: [259.85 mm, 5.45 mm], corner: cutter_r)
+    edge_slot_3 = rect(59.25 mm, 7.30 mm, center: [358.23 mm, 5.45 mm], corner: cutter_r)
+    edge_slot_4 = rect(51.95 mm, 7.30 mm, center: [439.02 mm, 5.45 mm], corner: cutter_r)
+    nose_slot = offset(offset(polygon([[11.40 mm, 101.90 mm], [24.60 mm, 104.10 mm], [24.60 mm, 113.40 mm], [20.00 mm, 113.60 mm], [8.00 mm, 106.00 mm]]) & outer(-1.8 mm), -cutter_r), cutter_r)
+    bay_a1 = rect(39.07 mm, 12.90 mm, center: [160.94 mm, 16.95 mm], corner: cutter_r)
+    bay_a2 = rect(39.07 mm, 20.85 mm, center: [160.94 mm, 35.83 mm], corner: cutter_r)
+    bay_a3 = rect(39.07 mm, 20.60 mm, center: [160.94 mm, 58.55 mm], corner: cutter_r)
+    bay_a4 = rect(39.07 mm, 13.15 mm, center: [160.94 mm, 77.42 mm], corner: cutter_r)
+    bay_b1 = rect(38.10 mm, 12.90 mm, center: [201.52 mm, 16.95 mm], corner: cutter_r)
+    bay_b2 = rect(38.10 mm, 20.85 mm, center: [201.52 mm, 35.83 mm], corner: cutter_r)
+    bay_b3 = rect(38.10 mm, 20.60 mm, center: [201.52 mm, 58.55 mm], corner: cutter_r)
+    bay_b4 = offset(offset(polygon([[182.47 mm, 70.85 mm], [217.02 mm, 70.85 mm], [203.87 mm, 84.00 mm], [182.47 mm, 84.00 mm]]), -cutter_r), cutter_r)
+    bay_c1 = rect(37.65 mm, 12.90 mm, center: [241.39 mm, 16.95 mm], corner: cutter_r)
+    bay_c2 = offset(offset(polygon([[222.57 mm, 25.40 mm], [262.47 mm, 25.40 mm], [241.62 mm, 46.25 mm], [222.57 mm, 46.25 mm]]), -cutter_r), cutter_r)
+    bay_c3 = offset(offset(polygon([[222.57 mm, 48.25 mm], [239.62 mm, 48.25 mm], [222.57 mm, 65.30 mm]]), -cutter_r), cutter_r)
+    bay_d1 = rect(39.09 mm, 14.10 mm, center: [281.76 mm, 17.55 mm], corner: cutter_r)
+    bay_d2 = rect(39.09 mm, 14.10 mm, center: [336.38 mm, 17.55 mm], corner: cutter_r)
+    bay_e1 = rect(37.65 mm, 12.90 mm, center: [376.75 mm, 16.95 mm], corner: cutter_r)
+    bay_e2 = offset(offset(polygon([[357.92 mm, 25.40 mm], [395.57 mm, 25.40 mm], [395.57 mm, 46.25 mm], [376.98 mm, 46.25 mm], [357.92 mm, 27.19 mm]]) - circle(d: 6.20 mm, center: [391.55 mm, 46.08 mm]) - polygon([[391.50 mm, 46.60 mm], [393.20 mm, 43.60 mm], [395.67 mm, 41.20 mm], [395.67 mm, 46.60 mm]]) - circle(d: 9.20 mm, center: [372.82 mm, 36.42 mm]) - polygon([[364.40 mm, 34.60 mm], [369.50 mm, 33.20 mm], [374.60 mm, 41.00 mm], [373.80 mm, 46.60 mm], [371.50 mm, 46.60 mm]]), -cutter_r), cutter_r)
+    bay_f1 = rect(38.10 mm, 12.90 mm, center: [416.62 mm, 16.95 mm], corner: cutter_r)
+    bay_f2 = offset(offset(polygon([[397.57 mm, 25.40 mm], [435.67 mm, 25.40 mm], [435.67 mm, 46.25 mm], [397.57 mm, 46.25 mm]]) - circle(d: 6.20 mm, center: [429.60 mm, 46.08 mm]) - polygon([[429.60 mm, 46.40 mm], [431.00 mm, 43.70 mm], [433.60 mm, 43.70 mm], [435.77 mm, 41.20 mm], [435.77 mm, 46.40 mm]]), -cutter_r), cutter_r)
+    bay_g1 = rect(38.83 mm, 12.90 mm, center: [457.08 mm, 16.95 mm], corner: cutter_r)
+    bay_g2 = offset(offset(polygon([[437.67 mm, 25.40 mm], [476.50 mm, 25.40 mm], [476.50 mm, 46.25 mm], [437.67 mm, 46.25 mm]]) - circle(d: 9.20 mm, center: [467.77 mm, 36.42 mm]) - polygon([[467.77 mm, 32.05 mm], [476.60 mm, 32.05 mm], [476.60 mm, 46.40 mm], [465.10 mm, 46.40 mm], [466.40 mm, 43.20 mm], [464.90 mm, 40.20 mm]]), -cutter_r), cutter_r)
+    fan_a = offset(offset(polygon([[96.60 mm, 78.20 mm], [131.14 mm, 43.67 mm], [139.70 mm, 46.60 mm], [139.70 mm, 76.80 mm], [133.60 mm, 78.80 mm], [132.00 mm, 83.85 mm], [96.60 mm, 83.85 mm]]) - stroke([[94.50 mm, 80.30 mm], [131.14 mm, 43.67 mm]], width: 2.00 mm) - repeat(circle(d: 9.4 mm), at: ten), -cutter_r), cutter_r)
+    fan_b = offset(offset(polygon([[87.00 mm, 62.40 mm], [105.74 mm, 43.67 mm], [131.14 mm, 18.27 mm], [135.00 mm, 21.30 mm], [139.70 mm, 21.30 mm], [139.70 mm, 30.70 mm], [135.00 mm, 31.00 mm], [132.60 mm, 33.80 mm], [132.40 mm, 36.30 mm], [131.14 mm, 43.67 mm], [92.90 mm, 81.90 mm], [87.00 mm, 81.90 mm]]) - stroke([[88.50 mm, 60.90 mm], [131.14 mm, 18.27 mm]], width: 2.00 mm) - stroke([[94.50 mm, 80.30 mm], [131.14 mm, 43.67 mm]], width: 2.00 mm) - repeat(circle(d: 9.4 mm), at: ten), -cutter_r), cutter_r)
+    fan_d = offset(offset(polygon([[59.30 mm, 50.03 mm], [54.94 mm, 43.67 mm], [80.34 mm, 18.27 mm], [96.80 mm, 1.80 mm], [116.60 mm, 1.80 mm], [116.60 mm, 7.30 mm], [105.74 mm, 18.27 mm], [80.34 mm, 43.67 mm], [76.00 mm, 50.03 mm]]) - stroke([[54.94 mm, 43.67 mm], [98.60 mm, 0.01 mm]], width: 2.00 mm) - stroke([[80.34 mm, 43.67 mm], [123.90 mm, 0.10 mm]], width: 2.00 mm) - repeat(circle(d: 9.4 mm), at: ten), -cutter_r), cutter_r)
+    fan_e = offset(offset(polygon([[33.80 mm, 50.03 mm], [29.47 mm, 43.71 mm], [54.94 mm, 18.27 mm], [71.40 mm, 1.80 mm], [91.20 mm, 1.80 mm], [91.20 mm, 7.40 mm], [80.34 mm, 18.27 mm], [54.94 mm, 43.67 mm], [51.20 mm, 50.03 mm]]) - stroke([[29.47 mm, 43.71 mm], [73.20 mm, -0.02 mm]], width: 2.00 mm) - stroke([[54.94 mm, 43.67 mm], [98.60 mm, 0.01 mm]], width: 2.00 mm) - repeat(circle(d: 9.4 mm), at: ten), -cutter_r), cutter_r)
+    foot_c = offset(offset(polygon([[478.25 mm, 11.50 mm], [520.90 mm, 22.00 mm], [520.60 mm, 25.60 mm], [509.20 mm, 45.00 mm], [507.00 mm, 46.00 mm], [478.25 mm, 46.00 mm]]) - circle(d: 6.20 mm, center: [505.85 mm, 46.08 mm]), -cutter_r), cutter_r)
+    foot_d = offset(offset(polygon([[474.70 mm, 1.80 mm], [558.40 mm, 1.80 mm], [558.40 mm, 9.00 mm], [545.00 mm, 30.00 mm], [522.60 mm, 21.20 mm], [480.50 mm, 9.90 mm], [474.70 mm, 8.90 mm]]) - circle(d: 115.8 mm, center: bore_at), -cutter_r), cutter_r)
+    big_nose = offset(offset((polygon([[-5.00 mm, 65.10 mm], [8.10 mm, 65.10 mm], [29.47 mm, 43.71 mm], [54.94 mm, 18.27 mm], [65.80 mm, 7.40 mm], [65.80 mm, -5.00 mm], [-5.00 mm, -5.00 mm]]) & outer(-1.8 mm)) - polygon([[33.30 mm, 18.27 mm], [33.30 mm, 5.00 mm], [12.00 mm, 5.00 mm], [12.00 mm, 19.50 mm], [27.00 mm, 22.30 mm]]) - stroke([[29.47 mm, 43.71 mm], [73.20 mm, -0.02 mm]], width: 2.00 mm) - repeat(circle(d: 9.4 mm), at: ten), -cutter_r), cutter_r)
+  }
+  deep_pockets = cut(deep_plan, depth: pocket_depth)
+  deep_pockets_fillet = fillet(edges(deep_pockets.floor, deep_pockets.walls), floor_r)
+
+  // Shallower pockets, which keep metal under the seal grooves on the cover face.
+  sketch shallow_plan on xy(thick) {
+    cover_slot_1 = rect(23.20 mm, 10.05 mm, center: [41.00 mm, 112.57 mm], corner: cutter_r)
+    cover_slot_2 = rect(23.30 mm, 10.05 mm, center: [69.05 mm, 112.57 mm], corner: cutter_r)
+    fan_c = offset(offset(polygon([[82.90 mm, 49.80 mm], [80.34 mm, 43.67 mm], [105.74 mm, 18.27 mm], [122.20 mm, 1.80 mm], [142.00 mm, 1.80 mm], [142.00 mm, 8.00 mm], [134.30 mm, 13.50 mm], [131.14 mm, 18.27 mm], [105.74 mm, 43.67 mm], [91.20 mm, 58.20 mm], [86.10 mm, 58.20 mm], [85.50 mm, 54.20 mm]]) - stroke([[80.34 mm, 43.67 mm], [123.90 mm, 0.10 mm]], width: 2.00 mm) - stroke([[88.50 mm, 60.90 mm], [131.14 mm, 18.27 mm]], width: 2.00 mm) - repeat(circle(d: 9.4 mm), at: ten), -cutter_r), cutter_r)
+    port_a = offset(offset((polygon([[-5.00 mm, 73.40 mm], [1.00 mm, 73.40 mm], [18.40 mm, 55.90 mm], [22.90 mm, 55.90 mm], [22.90 mm, 83.90 mm], [-5.00 mm, 83.90 mm]]) & outer(-1.5 mm)) - circle(d: 8.00 mm, center: [14.60 mm, 85.60 mm]), -cutter_r), cutter_r)
+    port_b = offset(offset(polygon([[30.50 mm, 56.80 mm], [38.20 mm, 56.80 mm], [43.00 mm, 83.90 mm], [30.50 mm, 83.90 mm]]), -cutter_r), cutter_r)
+    port_c = offset(offset(polygon([[69.30 mm, 56.80 mm], [79.50 mm, 56.80 mm], [79.50 mm, 83.90 mm], [66.30 mm, 83.90 mm], [66.30 mm, 79.30 mm], [70.60 mm, 77.00 mm], [72.00 mm, 73.00 mm], [69.30 mm, 61.50 mm]]), -cutter_r), cutter_r)
+  }
+  cover_pockets = cut(shallow_plan, depth: thick - seal_floor)
+  cover_pockets_fillet = fillet(edges(cover_pockets.floor, cover_pockets.walls), floor_r)
+
+  // The potted bay. Its floor is measured at the large window, and the potting hides the rest.
+  sketch bay_plan on xy(thick) {
+    electronics_bay = offset(offset(polygon([[9.00 mm, 85.60 mm], [141.40 mm, 85.60 mm], [141.40 mm, 86.00 mm], [204.70 mm, 86.00 mm], [264.50 mm, 26.20 mm], [354.10 mm, 26.20 mm], [400.50 mm, 72.60 mm], [400.50 mm, 105.88 mm], [316.83 mm, 105.88 mm], [316.83 mm, 90.57 mm], [301.31 mm, 90.57 mm], [301.31 mm, 105.88 mm], [37.50 mm, 105.88 mm], [9.20 mm, 98.60 mm], [5.60 mm, 94.80 mm], [5.60 mm, 91.00 mm]]), -cutter_r), cutter_r)
+  }
+  potted_bay = cut(bay_plan, depth: thick - standoff_top)
+  // Below the standoff height, a tongue is left standing from the wall for one threaded hole.
+  // Its inside corners are rounded to the cutter's radius, so an end mill can reach them.
+  sketch bay_floor_plan on xy(standoff_top) {
+    tongue = slot(from: [32.10 mm, 99.95 mm], to: [32.10 mm, 109.00 mm], width: standoff_d)
+    lower_bay = offset(offset(polygon([[9.00 mm, 85.60 mm], [141.40 mm, 85.60 mm], [141.40 mm, 86.00 mm], [204.70 mm, 86.00 mm], [264.50 mm, 26.20 mm], [354.10 mm, 26.20 mm], [400.50 mm, 72.60 mm], [400.50 mm, 105.88 mm], [316.83 mm, 105.88 mm], [316.83 mm, 90.57 mm], [301.31 mm, 90.57 mm], [301.31 mm, 105.88 mm], [37.50 mm, 105.88 mm], [9.20 mm, 98.60 mm], [5.60 mm, 94.80 mm], [5.60 mm, 91.00 mm]]) - tongue, -cutter_r), cutter_r)
+  }
+  potted_bay_floor = cut(bay_floor_plan, depth: standoff_top - bay_floor)
+  potted_bay_fillet = fillet(edges(potted_bay_floor.floor, potted_bay_floor.walls), floor_r)
+
+  // Standoffs around the threaded holes that land in the bay. The connector windows trim them.
+  // Places are measured from the scans. Low ones first: three long cover screws and a hole with a brass insert. Then the port's pair and the black piece's pair.
+  let low_posts = [[302.72 mm, 74.29 mm], [347.25 mm, 70.19 mm], [351.58 mm, 48.62 mm], [376.30 mm, 73.10 mm]]
+  // The pairs are centered on the scanned middle and spaced by the caliper readings.
+  let post_1 = [330.20 mm, 58.21 mm + port_spacing / 2]
+  let bay_posts = [post_1, [330.20 mm, 58.21 mm - port_spacing / 2], [330.20 mm - port_pair_gap, 58.21 mm + port_spacing / 2], [330.20 mm - port_pair_gap, 58.21 mm - port_spacing / 2]]
+  // The antenna hole at the end of the bay has no standoff: it is flush with the floor.
+  sketch standoffs_plan on xy(bay_floor) {
+    posts = repeat(circle(d: standoff_d), at: bay_posts)
+tops = posts
+  }
+  standoffs = extrude(standoffs_plan, standoff_top - bay_floor)
+  sketch low_standoffs_plan on xy(bay_floor) { low = repeat(circle(d: standoff_d), at: low_posts) }
+  low_standoffs = extrude(low_standoffs_plan, low_standoff_top - bay_floor)
+
+  // Pockets that hold the six holes, with a 4 mm floor. One was measured.
+  sketch seat_pockets_plan on xy(grid_top) {
+    bay_e3 = offset(offset(polygon([[378.98 mm, 48.25 mm], [395.57 mm, 48.25 mm], [395.57 mm, 64.84 mm]]) - circle(d: 6.20 mm, center: [391.55 mm, 46.08 mm]) - polygon([[391.50 mm, 46.60 mm], [391.50 mm, 49.20 mm], [394.60 mm, 49.40 mm], [396.00 mm, 52.00 mm], [397.00 mm, 46.60 mm]]), -cutter_r), cutter_r)
+    bay_f3 = rect(38.10 mm, 20.60 mm, center: [416.62 mm, 58.55 mm], corner: cutter_r)
+    bay_g3 = rect(38.78 mm, 20.60 mm, center: [457.06 mm, 58.55 mm], corner: cutter_r)
+    bay_f5 = rect(33.67 mm, 12.18 mm, center: [418.83 mm, 99.74 mm], corner: cutter_r)
+    bay_g5 = rect(38.78 mm, 12.18 mm, center: [457.06 mm, 99.74 mm], corner: cutter_r)
+  }
+  seat_pockets = cut(seat_pockets_plan, depth: seat_pocket_depth)
+  seat_pockets_fillet = fillet(edges(seat_pockets.floor, seat_pockets.walls), floor_r)
+
+  // Plain pockets behind the long cover.
+  // rough: one was measured, and the other is taken to match.
+  sketch plain_pockets_plan on xy(grid_top) {
+    bay_f4 = rect(33.67 mm, 20.80 mm, center: [418.83 mm, 81.25 mm], corner: cutter_r)
+    bay_g4 = rect(38.83 mm, 20.80 mm, center: [457.08 mm, 81.25 mm], corner: cutter_r)
+  }
+  plain_pockets = cut(plain_pockets_plan, depth: plain_pocket_depth)
+  plain_pockets_fillet = fillet(edges(plain_pockets.floor, plain_pockets.walls), floor_r)
+
+  // Pockets beside the round end, and the row along the tab-side rail.
+  // rough: tail_a and cover_slot_8 were measured, and the rest are taken to match.
+  sketch end_pockets_plan on xy(thick) {
+    tail_a = offset(offset(polygon([[478.25 mm, 93.60 mm], [500.60 mm, 93.60 mm], [511.30 mm, 101.40 mm], [510.70 mm, 105.88 mm], [478.25 mm, 105.88 mm]]), -cutter_r), cutter_r)
+    tail_b = offset(offset(polygon([[478.25 mm, 70.70 mm], [494.90 mm, 70.70 mm], [494.30 mm, 80.50 mm], [496.30 mm, 88.00 mm], [495.90 mm, 91.70 mm], [478.25 mm, 91.70 mm]]), -cutter_r), cutter_r)
+    tail_c = offset(offset(polygon([[478.25 mm, 50.10 mm], [504.20 mm, 50.10 mm], [496.90 mm, 68.90 mm], [478.25 mm, 68.90 mm]]) - circle(d: 6.20 mm, center: [505.85 mm, 46.08 mm]), -cutter_r), cutter_r)
+    cover_slot_3 = rect(33.20 mm, 8.85 mm, center: [353.50 mm, 111.97 mm], corner: cutter_r)
+    cover_slot_4 = rect(33.20 mm, 8.85 mm, center: [391.60 mm, 111.97 mm], corner: cutter_r)
+    cover_slot_5 = rect(33.20 mm, 8.85 mm, center: [429.60 mm, 111.97 mm], corner: cutter_r)
+    cover_slot_6 = rect(14.10 mm, 8.85 mm, center: [457.75 mm, 111.97 mm], corner: cutter_r)
+    cover_slot_7 = rect(10.50 mm, 8.85 mm, center: [479.55 mm, 111.97 mm], corner: cutter_r)
+    cover_slot_8 = rect(33.40 mm, 8.85 mm, center: [505.80 mm, 111.97 mm], corner: cutter_r)
+  }
+  end_pockets = cut(end_pockets_plan, depth: end_pocket_depth)
+  end_pockets_fillet = fillet(edges(end_pockets.floor, end_pockets.walls), floor_r)
+
+  // The round recess, with its outline running out to the small bore.
+  // The outline is measured from the scans, and the depth by caliper.
+  sketch recess_plan on xy(thick) {
+    recess = slot(from: bore_at, to: small_bore_at, width: 100.6 mm, end_width: 23.74 mm)
+  }
+  round_recess = cut(recess_plan, depth: gear_depth)
+
+  // Hub, collar and ribs inside the recess, all level with the rim.
+  // Shapes are measured from the scans, and the hub height by caliper.
+  sketch hub_plan on xy(gear_floor) {
+    hub = circle(d: 34.8 mm, center: bore_at)
+    collar = circle(d: 19.4 mm, center: small_bore_at)
+    // The rim is solid between the collar and the wall.
+    collar_web = polygon([[496.00 mm, 69.90 mm], [512.50 mm, 69.90 mm], [514.60 mm, 88.80 mm], [513.80 mm, 92.00 mm], [513.50 mm, 99.00 mm], [496.00 mm, 99.00 mm]])
+    rib_45 = stroke([[574.38 mm, 76.82 mm], [586.48 mm, 88.92 mm]], width: rib_width)
+    rib_90 = stroke([[563.07 mm, 81.51 mm], [563.07 mm, 98.61 mm]], width: rib_width)
+    rib_135 = stroke([[551.76 mm, 76.82 mm], [539.66 mm, 88.92 mm]], width: rib_width)
+    rib_180 = stroke([[547.07 mm, 65.51 mm], [529.97 mm, 65.51 mm]], width: rib_width)
+    rib_225 = stroke([[551.76 mm, 54.20 mm], [545.39 mm, 47.83 mm]], width: rib_width)
+    pad_225 = polygon([[546.43 mm, 50.00 mm], [543.74 mm, 49.15 mm], [541.62 mm, 47.03 mm], [540.91 mm, 44.20 mm], [539.29 mm, 42.29 mm], [539.85 mm, 41.73 mm], [541.76 mm, 43.35 mm], [544.59 mm, 44.06 mm], [546.71 mm, 46.18 mm], [547.56 mm, 48.87 mm]])
+    rib_315 = stroke([[574.38 mm, 54.20 mm], [580.75 mm, 47.83 mm]], width: rib_width)
+    pad_315 = polygon([[579.71 mm, 50.00 mm], [582.40 mm, 49.15 mm], [584.52 mm, 47.03 mm], [585.23 mm, 44.20 mm], [586.85 mm, 42.29 mm], [586.29 mm, 41.73 mm], [584.38 mm, 43.35 mm], [581.55 mm, 44.06 mm], [579.43 mm, 46.18 mm], [578.58 mm, 48.87 mm]])
+    rib_270 = stroke([[563.07 mm, 49.51 mm], [563.07 mm, 38.51 mm]], width: rib_width)
+    pad_270 = circle(d: 8.7 mm, center: [563.07 mm, 36.21 mm])
+    wall_rib_45 = stroke([[593.26 mm, 95.70 mm], [598.99 mm, 101.43 mm]], width: rib_width)
+    wall_rib_135 = stroke([[532.88 mm, 95.70 mm], [527.15 mm, 101.43 mm]], width: rib_width)
+    wall_rib_225 = stroke([[532.88 mm, 35.32 mm], [527.15 mm, 29.59 mm]], width: rib_width)
+    wall_rib_315 = stroke([[593.26 mm, 35.32 mm], [598.99 mm, 29.59 mm]], width: rib_width)
+    wall_rib_270 = stroke([[563.07 mm, 22.81 mm], [563.07 mm, 14.71 mm]], width: rib_width)
+    wall_rib_90 = polygon([[562.17 mm, 108.00 mm], [563.97 mm, 108.00 mm], [565.17 mm, 111.00 mm], [566.47 mm, 116.60 mm], [559.67 mm, 116.60 mm], [560.97 mm, 111.00 mm]])
+    wall_edge = slot(from: bore_at, to: small_bore_at, width: 101.4 mm, end_width: 24.54 mm) - slot(from: bore_at, to: small_bore_at, width: 100.6 mm, end_width: 23.74 mm)
+    web = offset(offset(hub + collar + collar_web + rib_45 + rib_90 + rib_135 + rib_180 + rib_225 + pad_225 + rib_315 + pad_315 + rib_270 + pad_270 + wall_rib_45 + wall_rib_135 + wall_rib_225 + wall_rib_315 + wall_rib_90 + wall_rib_270 + wall_edge, cutter_r), -cutter_r) & slot(from: bore_at, to: small_bore_at, width: 101.4 mm, end_width: 24.54 mm)
+  }
+  hub = extrude(hub_plan, thick - gear_floor)
+  round_recess_fillet = fillet(edges(round_recess.floor, round_recess.walls) + edges(round_recess.floor, hub.sides), floor_r)
+
+  let six = grid(center: [446.23 mm, 79.33 mm], count: [3, 2], step: [six_pitch, six_across])
+
+  // Round seats cut into the pocket floor around the six holes.
+  // rough: the seat width is scaled from photos. Its depth is measured.
+  sketch hole_seats_plan on xy(grid_top - seat_pocket_depth) { seats = repeat(circle(d: 8 mm), at: six) }
+  hole_seats = cut(hole_seats_plan, depth: seat_cut)
+
+  // The sensor seat: a square recess with a ring seal around a threaded hole.
+  // rough: the recess depth is a guess, and the thread is not identified.
+  sketch seat_plan on xy(thick) { seat = move(turn(rect(seat_size, seat_size, corner: cutter_r), -12 deg), by: seat_at) }
+  square_seat = cut(seat_plan, depth: 1.5 mm)
+  sketch seat_ring on xy(thick - 1.5 mm) { ring_shape = circle(d: 17.8 mm + groove_width, center: seat_at) - circle(d: 17.8 mm - groove_width, center: seat_at) }
+  seat_groove = cut(seat_ring, depth: groove_depth)
+  sketch bores_plan on xy {
+    seat_hole = circle(d: seat_hole_d, center: seat_at)
+    large_bore = circle(d: large_bore_d, center: bore_at)
+    small_bore = circle(d: small_bore_d, center: small_bore_at)
+    third_bore = circle(d: end_bore_d, center: end_bore_at)
+  }
+  bores = cut(bores_plan)
+
+  // Seal groove around the round recess, on its rim.
+  sketch rim_seal on xy(thick) {
+    big = slot(from: bore_at, to: small_bore_at, width: 104.3 mm + long_groove_width, end_width: 27.44 mm + long_groove_width)
+    small = slot(from: bore_at, to: small_bore_at, width: 104.3 mm - long_groove_width, end_width: 27.44 mm - long_groove_width)
+    band = big - small
+  }
+  rim_groove = cut(rim_seal, depth: groove_depth)
+
+  // Seal groove for the long cover, 1.6 mm deep, on the cover face.
+  // Measured from the scans. The round end is an arc about the large bore.
+  sketch long_seal on xy(groove_depth) {
+    centre = path([308.27 mm, 109.03 mm], line([587.24 mm, 109.03 mm]), arc([594.54 mm, 106.55 mm], through: [591.09 mm, 108.39 mm]), arc([614.53 mm, 60.33 mm], through: [610.54 mm, 86.04 mm]), arc([602.59 mm, 49.53 mm], through: [610.64 mm, 52.63 mm]), line([356.43 mm, 49.53 mm]), arc([352.43 mm, 53.53 mm], through: [353.60 mm, 50.70 mm]), line([352.43 mm, 71.43 mm]), arc([348.43 mm, 75.43 mm], through: [351.26 mm, 74.26 mm]), line([308.27 mm, 75.43 mm]), arc([304.27 mm, 79.43 mm], through: [305.44 mm, 76.60 mm]), line([304.27 mm, 105.03 mm]), arc([308.27 mm, 109.03 mm], through: [305.44 mm, 107.86 mm]))
+    band = offset(centre, long_groove_width / 2) - offset(centre, -long_groove_width / 2)
+  }
+  long_groove = cut(long_seal, depth: groove_depth)
+
+  // The raised rib along the inner side of the groove. The large bore and the connector window cut into it.
+  sketch long_rib_plan on xy(-cover_rib_height) {
+    centre = path([308.27 mm, 109.03 mm], line([587.24 mm, 109.03 mm]), arc([594.54 mm, 106.55 mm], through: [591.09 mm, 108.39 mm]), arc([614.53 mm, 60.33 mm], through: [610.54 mm, 86.04 mm]), arc([602.59 mm, 49.53 mm], through: [610.64 mm, 52.63 mm]), line([356.43 mm, 49.53 mm]), arc([352.43 mm, 53.53 mm], through: [353.60 mm, 50.70 mm]), line([352.43 mm, 71.43 mm]), arc([348.43 mm, 75.43 mm], through: [351.26 mm, 74.26 mm]), line([308.27 mm, 75.43 mm]), arc([304.27 mm, 79.43 mm], through: [305.44 mm, 76.60 mm]), line([304.27 mm, 105.03 mm]), arc([308.27 mm, 109.03 mm], through: [305.44 mm, 107.86 mm]))
+    inside = offset(centre, -long_groove_width / 2)
+    core = rect(60 mm, 31.65 mm - 2 * shelf_side, center: [335.25 mm + shelf_end, 92.23 mm], corner: 3 mm)
+    step = (inside & rect(23 mm, 42 mm, center: [313.30 mm, 92.23 mm], corner: 2.5 mm)) - core
+    within = offset(offset(offset(offset(inside - step, 2.5 mm), -2.5 mm), -1.5 mm), 1.5 mm)
+    // Drawn 0.05 mm clear of the groove's edge, so the two don't share a wall.
+    rib = offset(within, -0.05 mm) - offset(within, -cover_rib_width - 0.05 mm) - circle(d: large_bore_d + 0.1 mm, center: bore_at)
+  }
+  long_rib = extrude(long_rib_plan, cover_rib_height + 0.3 mm)
+
+  // Wavy seal groove for the small cover.
+  // rough: its depth and width are taken to match the long cover's.
+  sketch small_seal on xy(groove_depth) {
+    wave = spline([[81.62 mm, 81.85 mm], [82.16 mm, 86.60 mm], [83.85 mm, 92.28 mm], [85.14 mm, 99.13 mm], [83.54 mm, 105.63 mm], [78.93 mm, 110.13 mm], [72.50 mm, 111.82 mm], [65.74 mm, 110.81 mm], [60.00 mm, 109.08 mm], [55.20 mm, 108.41 mm], [50.40 mm, 109.08 mm], [44.66 mm, 110.81 mm], [37.90 mm, 111.82 mm], [31.47 mm, 110.13 mm], [26.86 mm, 105.63 mm], [25.26 mm, 99.13 mm], [26.55 mm, 92.28 mm], [28.24 mm, 86.60 mm], [28.78 mm, 81.85 mm], [28.24 mm, 77.10 mm], [26.55 mm, 71.42 mm], [25.26 mm, 64.57 mm], [26.86 mm, 58.07 mm], [31.47 mm, 53.57 mm], [37.90 mm, 51.88 mm], [44.66 mm, 52.89 mm], [50.40 mm, 54.62 mm], [55.20 mm, 55.29 mm], [60.00 mm, 54.62 mm], [65.74 mm, 52.89 mm], [72.50 mm, 51.88 mm], [78.93 mm, 53.57 mm], [83.54 mm, 58.07 mm], [85.14 mm, 64.57 mm], [83.85 mm, 71.42 mm], [82.16 mm, 77.10 mm]])
+    band = offset(wave, long_groove_width / 2) - offset(wave, -long_groove_width / 2)
+  }
+  small_groove = cut(small_seal, depth: groove_depth)
+
+  // Inside the small cover's groove, the floor is level with the rim, and the post and the thin rib stand up from it.
+  // rough: that level is read from the scans, which show no recess edge, and is not measured. The heights are measured.
+  sketch cover_post_plan on xy(-post_height) { post = circle(d: post_d, center: [75.70 mm, 63.65 mm]) }
+  cover_post = extrude(cover_post_plan, post_height + 0.3 mm)
+
+  // The thin rib runs round three sides and widens around the tongue's threaded hole.
+  // rough: its width is read from the scans.
+  sketch cover_rib_plan on xy(-rib_height) {
+    outside = rect(50.05 mm, 50.20 mm, center: [55.05 mm, 82.00 mm], corner: 4 mm)
+    inside = rect(47.05 mm, 47.20 mm, center: [55.05 mm, 82.00 mm], corner: 2.5 mm)
+    gap = rect(30 mm, 30 mm, center: [79.30 mm, 60.40 mm])
+    widening = outside & rect(8 mm, 14 mm, center: [30.60 mm, 103.20 mm], corner: 2.5 mm)
+    rib = (outside - inside - gap) + widening
+  }
+  cover_rib = extrude(cover_rib_plan, rib_height + 0.3 mm)
+
+  // Windows for the two connectors, open into the electronics bay. The large one also trims the raised rib.
+  sketch windows_plan on xy(standoff_top + 1 mm) {
+    small_window = rect(41.10 mm, 14.20 mm, center: [56.55 mm, 95.90 mm], corner: cutter_r)
+    large_window = offset(offset(polygon([[319.70 mm, 84.40 mm], [333.60 mm, 84.40 mm], [333.60 mm, 78.25 mm], [397.40 mm, 78.25 mm], [397.40 mm, 103.60 mm], [319.70 mm, 103.60 mm]], corner: 2.5 mm), -cutter_r), cutter_r)
+  }
+  windows = cut(windows_plan, depth: standoff_top + 2 mm + cover_rib_height)
+
+  // Tab holes, evenly spaced over 12 inches.
+  tab_holes = hole(plate.top, at: row(from: tab_at, to: [156.67 mm + 5 * tab_pitch, 124.20 mm], count: 6), d: tab_hole_d)
+
+  // The ten-hole grid. The thread is not confirmed, so these are plain holes.
+  grid_holes = hole(plate.top, at: ten, d: grid_hole_d)
+
+  // Screw holes along both long edges, and in the pocket bosses.
+  // rough: sizes are scaled from photos, and threads are not confirmed.
+  rail_holes = hole(plate.top, at: [[104.22 mm, 114.30 mm], [148.35 mm, 112.25 mm], [193.22 mm, 114.30 mm], [282.12 mm, 114.30 mm], [294.50 mm, 112.25 mm], [309.07 mm, 112.25 mm], [323.60 mm, 112.25 mm], [469.70 mm, 112.25 mm]], d: 4.2 mm)
+  edge_holes = hole(plate.top, at: [[148.35 mm, 4.55 mm], [211.20 mm, 4.55 mm], [223.90 mm, 4.55 mm], [294.45 mm, 4.55 mm], [309.07 mm, 4.55 mm], [323.55 mm, 4.55 mm], [394.10 mm, 4.55 mm], [406.80 mm, 4.55 mm], [469.70 mm, 4.55 mm], [563.07 mm, 4.55 mm]], d: 4 mm)
+  six_holes = hole(plate.top, at: six, d: six_hole_d)
+  pad_holes = hole(plate.top, at: [[372.82 mm, 36.42 mm], [467.77 mm, 36.42 mm]], d: 4.25 mm)
+  // A third hole on the same 3.750 inch pitch. It shows only on the cover side, under the round pad in the recess.
+  // rough: its depth is a guess.
+  sketch blind_pad_plan on xy(8 mm) { dot = circle(d: 4.25 mm, center: [563.07 mm, 36.42 mm]) }
+  blind_pad_hole = cut(blind_pad_plan, depth: 8 mm)
+  // Four holes around the end bore, placed from the scans.
+  // rough: hole size is scaled from photos.
+  bore_screws = hole(plate.top, at: [[591.211 mm + end_circle / 2 * cos(50 deg), 73.050 mm + end_circle / 2 * sin(50 deg)], [591.211 mm + end_circle / 2 * cos(-20 deg), 73.050 mm + end_circle / 2 * sin(-20 deg)], [591.211 mm + end_circle / 2 * cos(145 deg), 73.050 mm + end_circle / 2 * sin(145 deg)], [591.211 mm + end_circle / 2 * cos(-115 deg), 73.050 mm + end_circle / 2 * sin(-115 deg)]], d: 3.7 mm)
+  antenna_hole = hole(plate.top, at: [12.14 mm, 93.35 mm], d: 4.3 mm)
+
+  // Small screw holes for the three covers.
+  // The small cover's corner screws sit on a 2.200 inch square. How far its pad stands proud is not measured, so it is drawn flush.
+  // Positions are measured from the scans. Depths are guesses.
+  // Twelve screws 30 degrees apart about the large bore. Ten sit on a 4.35 inch circle, and two sit further out by the collar.
+  rim_screws = hole(plate.top.near([537 mm, 118 mm, thick]), at: [[563.07 mm + rim_circle / 2 * cos(0 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(0 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(330 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(330 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(300 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(300 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(270 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(270 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(240 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(240 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(150 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(150 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(120 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(120 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(90 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(90 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(60 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(60 deg + rim_turn)], [563.07 mm + rim_circle / 2 * cos(30 deg + rim_turn), 65.51 mm - rim_circle / 2 * sin(30 deg + rim_turn)], [563.07 mm + rim_outer_circle / 2 * cos(180 deg + rim_turn), 65.51 mm - rim_outer_circle / 2 * sin(180 deg + rim_turn)], [563.07 mm + rim_outer_circle / 2 * cos(210 deg + rim_turn), 65.51 mm - rim_outer_circle / 2 * sin(210 deg + rim_turn)]], d: cover_screw_d, depth: 8 mm)
+  sketch long_cover_screws_plan on xy(6 mm) { dots = repeat(circle(d: cover_screw_d), at: [[302.72 mm, 110.20 mm], [391.62 mm, 46.08 mm], [429.72 mm, 46.08 mm], [467.82 mm, 46.08 mm], [505.92 mm, 46.08 mm], [613.27 mm, 50.64 mm], [615.35 mm, 83.62 mm], [598.13 mm, 108.59 mm], [334.47 mm, 112.50 mm], [372.57 mm, 112.50 mm], [410.67 mm, 112.50 mm], [448.77 mm, 112.50 mm], [486.87 mm, 112.50 mm], [524.97 mm, 112.50 mm], [563.07 mm, 112.50 mm]]) }
+  long_cover_screws = cut(long_cover_screws_plan, depth: 6 mm)
+  // Three of the long cover screws run right through the ribs to the ribbed face.
+  through_screws = hole(plate.top, at: [[391.62 mm, 46.08 mm], [429.72 mm, 46.08 mm], [467.82 mm, 46.08 mm]], d: cover_screw_d)
+  // Two blind holes on the ribbed face beside the ten-hole grid, seen only in the scans.
+  // rough: size and depth are guesses.
+  corner_holes = hole(plate.top, at: [[136.74 mm, 35.27 mm], [136.75 mm, 81.71 mm]], d: cover_screw_d, depth: 8 mm)
+  sketch floor_screws_plan on xy(2.6 mm) { dots = repeat(circle(d: cover_screw_d), at: [[544.02 mm, 46.08 mm], [582.12 mm, 46.08 mm], [83.01 mm, 54.00 mm], [25.73 mm, 81.87 mm]]) }
+  floor_screws = cut(floor_screws_plan, depth: 2.6 mm)
+  // Threaded holes right through the bay's standoffs.
+  // rough: all are drawn at the measured cover screw size, and the threads are not confirmed.
+  sketch standoff_screws_plan on xy(standoff_top + 1 mm) {
+    dots = repeat(circle(d: cover_screw_d), at: bay_posts)
+    low_dots = repeat(circle(d: cover_screw_d), at: low_posts)
+    antenna_dot = circle(d: cover_screw_d, center: [32.10 mm, 99.95 mm])
+  }
+  standoff_screws = cut(standoff_screws_plan, depth: standoff_top + 2 mm)
+  sketch small_cover_screws_plan on xy(6 mm) { dots = repeat(circle(d: cover_screw_d), at: [[27.13 mm, 109.90 mm], [55.07 mm, 111.05 mm], [83.01 mm, 109.90 mm], [84.41 mm, 81.87 mm], [55.07 mm, 52.65 mm], [27.13 mm, 54.00 mm]]) }
+  small_cover_screws = cut(small_cover_screws_plan, depth: 6 mm)
+  sketch antenna_screws_plan on xy(2.6 mm) { dots = repeat(circle(d: 2.2 mm), at: [[9.19 mm, 101.98 mm], [4.31 mm, 87.19 mm], [14.41 mm, 83.52 mm], [19.83 mm, 98.33 mm]]) }
+  antenna_screws = cut(antenna_screws_plan, depth: 2.6 mm)
+}
