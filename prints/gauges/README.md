@@ -4,7 +4,17 @@ Printed gauges for checking the side plate model against the real plate. STEP fi
 
 Printer: 350 mm bed, PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, no supports, every piece flat as it sits in the file. Scale X 100.17%, Y 100.05%, Z 100% (from the calibration bar). Import each plate file as one object and don't rotate or auto-arrange it.
 
-## 1. Questions plate, print first
+## First: the gearbox rim template
+
+`12-gearbox-rim-v3.step`, about 129 x 119 mm. Ribbed side, lettering up. Put in the 27.85 plug, then the 16 plug, and look straight down through the small holes.
+
+- Every screw hole shows whole: the pattern starts at 0 degrees.
+- All are covered on the same side by about 0.6 mm: the pattern is turned 0.8 degrees, as the scans read.
+- Only some are off: the bolt circle or the 30 degree spacing is wrong there.
+
+![Rim template](rim-template.png)
+
+## 1. Questions plate, print next
 
 `00-questions-one-plate-v2.step`: 14 pieces, about 250 x 175 mm.
 
@@ -29,7 +39,7 @@ A reading is good to about 0.1 mm.
 
 ## 2. Templates plate
 
-`00-templates-one-plate-v2.step`: six templates and one 2.28 pin, about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
+`00-templates-one-plate-v3.step`: six templates and one 2.28 pin, about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
 
 ![Templates plate](plate-templates.png)
 
@@ -39,7 +49,7 @@ A reading is good to about 0.1 mm.
 | `04-ten-hole-end-v2` | cover | two 4.25 pins |
 | `06-small-cover-v2` | cover | 7.92 pin and a 2.28 pin |
 | `08-gearbox-end-v2` | cover | 27.85 plug and a 2.28 pin |
-| `12-gearbox-rim-v2` | ribbed | 27.85 plug and a 2.28 pin |
+| `12-gearbox-rim-v3` | ribbed | 27.85 plug and 16 plug |
 | `13-tab-strip-v2` | ribbed | two 5.0 pins |
 
 ## Still good from the first set
