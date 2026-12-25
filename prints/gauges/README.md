@@ -71,3 +71,15 @@ Print the calibrated pieces in the same direction on the bed as the scale was wo
 - A raised ring around a hole means its spacing was measured with calipers. A hole with no ring was placed from photos, so a miss there is more likely. Two measured holes have no ring because there was no room: one corner of the ten-hole grid, and the port hole in the window notch.
 - Pins and plugs are 0.25 mm under size. They check fit, not exact diameter.
 - The small cover pad shape and the tab lip position are guesses.
+
+## Spacing plugs
+
+`22-spacing-plugs.step` holds four pairs of plugs for measuring the distance between two holes with calipers. Still current. Print at 100%, pins up, no supports, 0.12 mm layers if possible.
+
+The dimples give the pin size: one is 3.3 mm, two is 3.4, three is 3.5, four is 3.6.
+
+1. Use the largest pair that goes in without force. Seat the plugs flat on the cover side.
+2. Measure across the outside of both posts, then between the insides, down near the flange.
+3. Add the two and halve the total. That is the center distance. The post's printed size cancels out.
+
+For the six holes, measure hole 1 to hole 3 along the plate and halve the center distance to get the spacing.
