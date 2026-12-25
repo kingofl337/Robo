@@ -2,6 +2,8 @@
 
 A plastic copy of the plate for checking fit against the original parts. For fit checks only, not for use on the robot.
 
+**Do not print this version.** The gauges showed that many hole positions are wrong by up to several millimeters. New files will follow from the flatbed scans.
+
 Run the [check gauges](../gauges) first. Hole positions that came from photos may still move.
 
 ![Pieces](pieces.png)

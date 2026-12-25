@@ -1,5 +1,7 @@
 # MK1 plate check gauges
 
+**Out of date.** These were made before the flatbed scans, and most of the photo-placed holes in them are wrong. New ones will follow.
+
 Printed templates and gauges for checking the side plate model against the real plate. STEP files, millimeters, true size.
 
 ![All pieces](overview.png)
