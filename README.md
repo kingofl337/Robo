@@ -86,3 +86,22 @@ Reverse-engineering a salt-corroded aluminum plate so a replacement can be machi
 - The brown residue in the round recess is grease, not a feature.
 - The electronics are not being reused.
 - Still needed: cover pocket depth (C6), all threads.
+
+## Original design, worked out from the scans
+
+The plate was drawn in inches. Positions along it are measured from the center of the 28 mm bore, negative toward the ten-hole end. Positions fitted from the [flatbed scans](scans), usually within 0.1 mm. Overlays are in `drawings/`.
+
+| Feature | Design, in | Scan, in |
+|---|---|---|
+| Tab holes | first at -4.000, 2.400 apart | -3.999, 2.401 |
+| Ten holes, along | -17.000 to -21.000, 1.000 apart | -17.004 to -21.008 |
+| Long cover screws | 1.500 apart, one row at 0 | 1.501 |
+| Center line of the wide rib by the seam | -10.000 | -10.00 |
+| Straight body height | 4.700 | 4.701 |
+| Round end radius | 2.300 | 2.295 |
+| Gearbox rim screw circle, diameter | 4.350 | 4.35 |
+| Six holes, along | 1.030 | 1.030 |
+
+Not round yet: the 16 and 19 mm bores, the end bore screws, the low standoffs and two rim screws at the 16 mm bore.
+
+Earlier readings now explained: 120.33 is the height at the flare beside the round end, and the straight body is 119.4. The tab tips are at 128.9, not 129.8, which had been added up from other readings. The rim screw circle is 4.35 in, not 4.5.
