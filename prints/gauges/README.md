@@ -6,11 +6,11 @@ Printer: 350 mm bed, PLA, 0.4 mm nozzle, 0.2 mm layers, 4 walls, no supports, ev
 
 ## First: the gearbox rim template
 
-`12-gearbox-rim-v3.step`, about 129 x 119 mm. Ribbed side, lettering up. Put in the 27.85 plug, then the 16 plug, and look straight down through the small holes.
+`00-rim-template-and-19-plug.step` holds `12-gearbox-rim-v4` (129 x 119 mm) and `23-plug-19-tall`. Ribbed side, lettering up. Put in the 27.85 plug, then the 16 plug, and look straight down through the small holes. Every screw hole should show whole.
 
-- Every screw hole shows whole: the pattern starts at 0 degrees.
-- All are covered on the same side by about 0.6 mm: the pattern is turned 0.8 degrees, as the scans read.
-- Only some are off: the bolt circle or the 30 degree spacing is wrong there.
+Then push the tall 19 plug through the template into the 19 mm bore. It should drop in without force. The first 19 plug is too short to reach, because the bore sits 9.6 mm below the rim.
+
+The first print of this template was drawn with the screws starting at 0 degrees, and every hole was off to the same side, so the 0.8 degree turn is real. See `drawings/MK1-rim-template-holes.png`.
 
 ![Rim template](rim-template.png)
 
@@ -39,7 +39,7 @@ A reading is good to about 0.1 mm.
 
 ## 2. Templates plate
 
-`00-templates-one-plate-v3.step`: six templates and one 2.28 pin, about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
+`00-templates-one-plate-v4.step`: six templates and one 2.28 pin, about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
 
 ![Templates plate](plate-templates.png)
 
@@ -49,7 +49,7 @@ A reading is good to about 0.1 mm.
 | `04-ten-hole-end-v2` | cover | two 4.25 pins |
 | `06-small-cover-v2` | cover | 7.92 pin and a 2.28 pin |
 | `08-gearbox-end-v2` | cover | 27.85 plug and a 2.28 pin |
-| `12-gearbox-rim-v3` | ribbed | 27.85 plug and 16 plug |
+| `12-gearbox-rim-v4` | ribbed | 27.85 plug and 16 plug, then the tall 19 plug as a check |
 | `13-tab-strip-v2` | ribbed | two 5.0 pins |
 
 ## Still good from the first set

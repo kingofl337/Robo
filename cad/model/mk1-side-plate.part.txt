@@ -41,8 +41,8 @@ part "Side plate" {
   param tab_hole_d = 5 mm in 4.5..5.5 mm "Tab holes"
   param grid_pitch = 1 inch in 0.95..1.05 inch "Ten-hole grid spacing"
   param grid_hole_d = 4.25 mm in 3.5..5 mm "Ten-hole grid holes"
-  // The scans show this pattern turned 0.8 degrees on the real plate. It is set to 0 on the assumption that the drawing started on the center line.
-  param rim_turn = 0 deg in 0..1.2 deg "Gearbox cover screws, turn"
+  // The scans show this pattern turned 0.8 degrees on the real plate, and a printed template drawn at 0 confirmed the turn.
+  param rim_turn = 0.8 deg in 0..1.2 deg "Gearbox cover screws, turn"
   param rim_circle = 4.35 inch in 4.3..4.4 inch "Gearbox cover screws, bolt circle"
   // The two screws beside the 16 mm bore. On the main circle they would land on the seal groove.
   param rim_outer_circle = 4.815 inch in 4.78..4.85 inch "Two screws by the 16 mm bore, bolt circle"
