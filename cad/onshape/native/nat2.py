@@ -31,7 +31,7 @@ class Loop:
                 if t1<t0:t1+=2*math.pi
                 L.E.append(('A',f'{pre}{i}',k,ccw));L.v+=[*c,r,t0,t1]
             else:L.E.append(('L',f'{pre}{i}',k,True));L.v+=[*a[:2],*b[:2]]
-        L.J=[];L.n=len(L.v)
+        L.J=[];L.K=[];L.n=len(L.v);L.tol=.02
     def pt(L,v,e,w):  # w 0 = where the loop enters, 1 = where it leaves
         t,_,k,f=e
         if t=='L':return v[k+2*w],v[k+2*w+1]
@@ -43,7 +43,7 @@ class Loop:
         else:
             th=v[k+3+(w if f else 1-w)];q=1 if f else -1;dx,dy=-math.sin(th)*q,math.cos(th)*q
         h=math.hypot(dx,dy);return dx/h,dy/h
-    def try_(L,fn,m=1):
+    def try_(L,fn,zero=False,tg=None):
         v0=np.array(L.v);f0=np.array(fn(L.v),float);J=np.zeros((len(f0),L.n));
         for j in range(L.n):
             v=list(L.v);v[j]+=1e-5;J[:,j]=(np.array(fn(v),float)-f0)/1e-5
@@ -58,7 +58,18 @@ class Loop:
             q=np.linalg.norm(r)
             if q<2e-3:return False
             rows.append(r/q)
-        L.J+=rows;return True
+        L.J+=rows;L.K.append((fn,np.zeros(len(f0)) if zero else np.array(tg) if tg is not None else np.round(f0,3)));return True
+    def solve(L):
+        x=np.array(L.v,float);F_=lambda q:np.concatenate([np.array(f(list(q)),float)-t for f,t in L.K])
+        for _ in range(40):
+            r=F_(x)
+            if np.abs(r).max()<1e-9:break
+            J=np.array([(F_(x+np.eye(L.n)[j]*1e-6)-r)/1e-6 for j in range(L.n)]).T
+            x=x-np.linalg.lstsq(J,r,rcond=None)[0]
+        else:return 99,99
+        mv=max(math.dist(L.pt(list(x),e,w),L.pt(L.v,e,w)) for e in L.E for w in(0,1))
+        J=np.array([(F_(x+np.eye(L.n)[j]*1e-6)-F_(x))/1e-6 for j in range(L.n)]).T
+        return mv,np.linalg.cond(J)
     free=property(lambda L:L.n-len(L.J))
     def build(L,fixed=False):
         s=L.s;v=L.v;E=L.E;n=len(E)
@@ -67,40 +78,40 @@ class Loop:
             else:s.arc(i,(v[k],v[k+1]),v[k+2],math.degrees(v[k+3]),math.degrees(v[k+4]))
         for i in range(n):
             a,b=E[i],E[(i+1)%n]
-            if L.try_(lambda q:np.subtract(L.pt(q,a,1),L.pt(q,b,0))):s.con('COINCIDENT',L.pn(a,1),L.pn(b,0))
+            if L.try_(lambda q,a=a,b=b:np.subtract(L.pt(q,a,1),L.pt(q,b,0)),True):s.con('COINCIDENT',L.pn(a,1),L.pn(b,0))
         arcs=[e for e in E if e[0]=='A'];lines=[e for e in E if e[0]=='L']
         for e in arcs:
             k=e[2]
-            if math.hypot(v[k],v[k+1])<.02 and L.try_(lambda q:q[k:k+2]):s.con('COINCIDENT',e[1]+'.center',ORIGIN)
+            if math.hypot(v[k],v[k+1])<.02 and L.try_(lambda q,k=k:q[k:k+2],True):s.con('COINCIDENT',e[1]+'.center',ORIGIN)
         L.H=[];L.V=[]
         for e in lines:
             k=e[2]
-            if abs(v[k+1]-v[k+3])<.003 and L.try_(lambda q:[q[k+1]-q[k+3]]):s.con('HORIZONTAL',e[1]);L.H.append(e)
-            elif abs(v[k]-v[k+2])<.003 and L.try_(lambda q:[q[k]-q[k+2]]):s.con('VERTICAL',e[1]);L.V.append(e)
+            if abs(v[k+1]-v[k+3])<.003 and L.try_(lambda q,k=k:[q[k+1]-q[k+3]],True):s.con('HORIZONTAL',e[1]);L.H.append(e)
+            elif abs(v[k]-v[k+2])<.003 and L.try_(lambda q,k=k:[q[k]-q[k+2]],True):s.con('VERTICAL',e[1]);L.V.append(e)
         for i in range(n):
             a,b=E[i],E[(i+1)%n]
             if a[0]=='L'==b[0]:continue
-            ta,tb=L.tan(v,a,1),L.tan(v,b,0);cr=lambda q:[(lambda p,r:p[0]*r[1]-p[1]*r[0])(L.tan(q,a,1),L.tan(q,b,0))]
-            if abs(cr(v)[0])<.02 and L.try_(cr):s.con('TANGENT',a[1],b[1])
+            ta,tb=L.tan(v,a,1),L.tan(v,b,0);cr=lambda q,a=a,b=b:[(lambda p,r:p[0]*r[1]-p[1]*r[0])(L.tan(q,a,1),L.tan(q,b,0))]
+            if abs(cr(v)[0])<L.tol and L.try_(cr,True):s.con('TANGENT',a[1],b[1])
         # straight sides: one side from the bore center, the rest from that side
         for G,k0,dr in((L.H,1,'y'),(L.V,0,'x')):
             G.sort(key=lambda e:abs(v[e[2]+k0]));ref=None
             for e in G:
                 k=e[2]+k0
                 if ref is None or v[k]*v[ref[2]+k0]<0 and False:
-                    if L.try_(lambda q:[q[k]]):
+                    if L.try_(lambda q,k=k:[q[k]]):
                         if abs(v[k])<.002:s.con('COINCIDENT',e[1]+'.start',ORIGIN) if False else s.dist(e[1],ORIGIN,mm(v[k]))
                         else:s.dist(e[1],ORIGIN,mm(v[k]))
                         ref=e
                 else:
                     r=ref[2]+k0
                     if abs(v[k]-v[r])<.003:
-                        if L.try_(lambda q:[q[k]-q[r]]):s.con('HORIZONTAL' if dr=='y' else 'VERTICAL',ref[1]+'.start',e[1]+'.start')
-                    elif L.try_(lambda q:[q[k]-q[r]]):s.dist(ref[1],e[1],mm(v[k]-v[r]))
+                        if L.try_(lambda q,k=k,r=r:[q[k]-q[r]],True):s.con('HORIZONTAL' if dr=='y' else 'VERTICAL',ref[1]+'.start',e[1]+'.start')
+                    elif L.try_(lambda q,k=k,r=r:[q[k]-q[r]]):s.dist(ref[1],e[1],mm(v[k]-v[r]))
         for e in sorted(arcs,key=lambda e:-v[e[2]+2]):
             k=e[2]+2;r=v[k]
-            if L.try_(lambda q:[q[k]]):
-                hit=next((x for x in L.eqr if abs(x[1]-r)<.002),None)
+            hit=next((x for x in L.eqr if abs(x[1]-r)<.002),None)
+            if L.try_(lambda q,k=k:[q[k]],False,[round(hit[1] if hit else r,3)]):
                 if hit:s.con('EQUAL',hit[0],e[1])
                 else:s.con('RADIUS',e[1],None,qu('length',mm(r)));L.eqr.append((e[1],r))
         nd=0
@@ -108,8 +119,8 @@ class Loop:
             for e in(arcs if w=='c' else E):
                 for ax,dn in((0,'HORIZONTAL'),(1,'VERTICAL')):
                     if L.free==0:break
-                    if w=='c':fn=lambda q:[q[e[2]+ax]];nm=e[1]+'.center'
-                    else:fn=lambda q:[L.pt(q,e,1)[ax]];nm=L.pn(e,1)
+                    if w=='c':fn=lambda q,e=e,ax=ax:[q[e[2]+ax]];nm=e[1]+'.center'
+                    else:fn=lambda q,e=e,ax=ax:[L.pt(q,e,1)[ax]];nm=L.pn(e,1)
                     if L.try_(fn):nd+=1;s.dist(nm,ORIGIN,mm(fn(v)[0]),dn) if abs(fn(v)[0])>.002 else s.con('VERTICAL' if ax==0 else 'HORIZONTAL',nm,ORIGIN)
         return L.free,nd
 def ents(P):
@@ -119,6 +130,23 @@ def ents(P):
         if math.dist(a[:2],b[:2])<.004:continue
         g=arc3(a[:2],a[2:],b[:2]) if len(a)==4 else None
         E.append(dict(t='A',c=g[0],r=g[1],ccw=g[3],a=a[:2],b=b[:2],m=a[2:]) if g and g[1]<3000 else dict(t='L',a=a[:2],b=b[:2]))
+    return E
+_ents=ents
+def pts_(E):
+    out=[]
+    for e in E:
+        if e['t']=='L':out.append(list(e['a']));continue
+        t0,t1=(math.atan2(p[1]-e['c'][1],p[0]-e['c'][0]) for p in(e['a'],e['b']))
+        sw=(t1-t0)%(2*math.pi) if e['ccw'] else -((t0-t1)%(2*math.pi));t=t0+sw/2
+        e['m']=[e['c'][0]+e['r']*math.cos(t),e['c'][1]+e['r']*math.sin(t)];out.append([*e['a'],*e['m']])
+    return out
+def ents(P):
+    E=_ents(P);i=0
+    while len(E)>3 and i<len(E):
+        e,f=E[i],E[(i+1)%len(E)]
+        if e['t']==f['t']=='A' and e['ccw']==f['ccw'] and math.dist(e['c'],f['c'])<.02 and abs(e['r']-f['r'])<.02:
+            e['b']=f['b'];pts_([e]);E.remove(f)
+        else:i+=1
     return E
 def tang(e,w):
     if e['t']=='L':d=(e['b'][0]-e['a'][0],e['b'][1]-e['a'][1])
@@ -177,7 +205,14 @@ def outline(sk,loops,circles=(),shift=True):
     eq=[];odd=0;fr=0
     for j,P in enumerate(loops):
         Q=[[c-((OX,OY)[i%2] if shift else 0) for i,c in enumerate(p)] for p in P]
-        a,b=Loop(sk,f'a{j}_',Q,eq).build();fr+=a;odd+=b
+        best=None
+        for tol in(.02,.005,.0015,.0003,0):
+            m=(len(sk.E),len(sk.C),len(eq));L=Loop(sk,f'a{j}_',Q,eq);L.tol=tol;a,b=L.build();mv,cd=L.solve();sc=(mv>.03)*1e9+cd
+            if best is None or sc<best[0]*.3:best=(sc,tol,mv,cd,a,b,sk.E[m[0]:],sk.C[m[1]:],eq[m[2]:])
+            del sk.E[m[0]:],sk.C[m[1]:],eq[m[2]:]
+            if mv<.01 and cd<2e3:break
+        sk.E+=best[6];sk.C+=best[7];eq+=best[8];fr+=best[4];odd+=best[5]
+        if best[2]>.01 or best[3]>5e3 or best[1]!=.02:print('   ',sk.n,j,'tol %g moved %.4f cond %.0f'%best[1:4])
     seen={}
     for j,(x,y,d) in enumerate(circles):
         x-=OX;y-=OY;i=f'c{j}';sk.circ(i,(x,y),d)
@@ -212,7 +247,7 @@ def shape(key,name,plane,depth,split=False,fillet=False,sq=False,**k):
         rect=[p for p in P if len(p)==8 and sum(len(q)==4 for q in p)==4 and all(min(abs(p[i][0]-p[(i+1)%8][0]),abs(p[i][1]-p[(i+1)%8][1]))<.003 for i in range(8) if len(p[i])==2)]
         rest=[p for p in P if p not in rect];sets=[(name+', rectangular',rect),(name+', shaped',rest)] if rect and rest else sets
     for nm,L in sets:
-        C=[]
+        C=[];L=[pts_(ents(p)) for p in L]
         if sq:R_=[square(p) for p in L];L=[a for a,_ in R_];C=[c for _,b in R_ for c in b]
         s=Sk(nm,planeq(plane) if isinstance(plane,str) else plane);outline(s,L,h['C']);s.done();cut(nm+(' cut' if k.get('op','REMOVE')=='REMOVE' else ' body'),nm,depth,**k)
         if C:corners(nm,nm+' cut',C,h['z']-h['depth']+.4 if h['key'] not in('SMALL_WINDOW','LARGE_WINDOW') else 1.0)
@@ -289,3 +324,9 @@ tapped('ANTENNA','Antenna hole, 10-32 tapped');tapped('RIM','Gearbox cover screw
 tapped('SHORT','Short cover screws, 4-40 tapped');tapped('SMALL_COVER','Small cover screws, 4-40 tapped');tapped('STANDOFF','Standoff screws, 4-40 tapped');tapped('CORNER','Corner holes, 4-40 tapped');tapped('ANTENNA_SCREWS','Antenna screws, 4-40 tapped')
 json.dump(F,open('part2.json','w'));print(len(F),'features')
 for k,v in stats.items():print(k,'entities %d constraints %d point-dims %d free %d'%v)
+import sys
+if len(sys.argv)>1:
+    L=[p for p in SH['COVER_POCKETS']['P'] if not(len(p)==8 and sum(len(q)==4 for q in p)==4 and all(min(abs(p[i][0]-p[(i+1)%8][0]),abs(p[i][1]-p[(i+1)%8][1]))<.003 for i in range(8) if len(p[i])==2))]
+    q,c=square(L[1]);print('was',L[1]);print('now',[[round(v,3) for v in p] for p in q]);print(c)
+    s=Sk('t');l=Loop(s,'a',[[v-(OX,OY)[i%2] for i,v in enumerate(p)] for p in q],[]);print(l.build(),l.solve())
+    for c in s.C:print(c['constraintType'],[p.get('value') or p.get('expression') or 'O' for p in c['parameters']])
