@@ -301,7 +301,8 @@ s.done();cut('Small cover groove cut',s.n,'#grooveDepth',up=True)
 shape('POST','Small cover post',TOP,'1.5 mm',op='ADD');shape('SMALL_RIB','Small cover rib',TOP,'1.3 mm',op='ADD')
 shape('SMALL_WINDOW','Small connector window',TOP,'6.25 mm',up=True,both=True,sq=True);shape('LARGE_WINDOW','Large connector window',TOP,'6.25 mm',up=True,both=True,sq=True)
 # ------------------------------------------------------------ holes
-TH={'T4_40':('#4','40 tpi (UNC)',40,.089,.112),'T8_32':('#8','32 tpi (UNC)',32,.136,.164),'T10_32':('#10','32 tpi (UNF)',32,.159,.19),'T3_8_16':('3/8','16 tpi (UNC)',16,.3125,.375)}
+HO['SIX'][6]='T6_32'  # six holes set to 6-32 in the Onshape script
+TH={'T6_32':('#6','32 tpi (UNC)',32,.1065,.138),'T4_40':('#4','40 tpi (UNC)',40,.089,.112),'T8_32':('#8','32 tpi (UNC)',32,.136,.164),'T10_32':('#10','32 tpi (UNF)',32,.159,.19),'T3_8_16':('3/8','16 tpi (UNC)',16,.3125,.375)}
 def tapped(key,name,custom=None):
     _,lab,P,face,thru,depth,th=HO[key];s=Sk(name+' points',planeq(RIB) if face=='rib' else TOP)
     if custom:custom(s,P)
@@ -338,7 +339,7 @@ def bore4(s,P):
     spokes(s,(591.211,73.05),P,[('1.465 in',[0,1,2,3])],('arm.end',))
     for i,(x,y) in enumerate(P):
         a=math.degrees(math.atan2(y-73.05,x-591.211));d=(a-15+180)%360-180;print('bore screw',round(a,2),round(d,2));angle(s,'arm',f's{i}',f'{abs(round(d,1)):g} deg',15,a)
-tapped('TABS','Tab holes, 5 mm bored',tabs);tapped('RAIL','Rail holes, 10-32 tapped');tapped('EDGE','Edge holes, 10-32 tapped');tapped('SIX','Six holes, 8-32 tapped')
+tapped('TABS','Tab holes, 5 mm bored',tabs);tapped('RAIL','Rail holes, 10-32 tapped');tapped('EDGE','Edge holes, 10-32 tapped');tapped('SIX','Six holes, 6-32 tapped')
 tapped('PADS','Pad holes, 10-32 tapped');tapped('BLIND_PAD','Blind pad hole, 10-32 tapped');tapped('SEAT','Square seat hole, 3-8-16 tapped');tapped('BORE_SCREWS','Bore screws, 8-32 tapped',bore4)
 tapped('ANTENNA','Antenna hole, 10-32 tapped');tapped('RIM','Gearbox cover screws, 4-40 tapped',rim);tapped('LONG_COVER','Long cover screws, 4-40 tapped');tapped('LONG_THROUGH','Long cover through screws, 4-40 tapped')
 tapped('SHORT','Short cover screws, 4-40 tapped');tapped('SMALL_COVER','Small cover screws, 4-40 tapped');tapped('STANDOFF','Standoff screws, 4-40 tapped');tapped('CORNER','Corner holes, 4-40 tapped');tapped('ANTENNA_SCREWS','Antenna screws, 4-40 tapped')

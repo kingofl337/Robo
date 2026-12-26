@@ -1169,7 +1169,7 @@ function holeData(group is Mk1Holes) returns map
                 ] };
     // Six holes
     if (group == Mk1Holes.SIX)
-        return { "fromRibbedSide" : true, "through" : true, "depth" : 0, "thread" : Mk1Thread.T8_32,
+        return { "fromRibbedSide" : true, "through" : true, "depth" : 0, "thread" : Mk1Thread.T6_32,
                 "points" : [
                     [420.07, 60.28], [446.23, 60.28], [472.39, 60.28], [420.07, 98.38], [446.23, 98.38],
                     [472.39, 98.38]
