@@ -278,10 +278,25 @@ shape('RIM_GROOVE','Gearbox rim groove',RIB,'#grooveDepth')
 shape('LONG_GROOVE','Long cover groove',TOP,'#grooveDepth',up=True)
 shape('LONG_RIB','Long cover rib',TOP,'1.2 mm',op='ADD')
 s=Sk('Small cover groove')
-for j,o in enumerate(SH['SMALL_GROOVE']['S']):
-    pts=[c for p in o for c in((p[0]-OX)*M,(p[1]-OY)*M)]
-    s.E.append(dict(btType='BTMSketchCurve-4',entityId=f'w{j}',isConstruction=False,geometry=dict(btType='BTCurveGeometryInterpolatedSpline-116',interpolationPoints=pts,isPeriodic=True)))
-    s.con('FIX',f'w{j}')
+for j,L_ in enumerate(json.load(open('/home/claude/fs3/loops.json'))['small_seal']):
+    fine=[]                                     # dense points round the loop
+    for a_,b_,m_ in L_:
+        g=arc3(a_[:2],m_[:2],b_[:2])
+        if not g:fine+=[a_[:2],m_[:2]];continue
+        c,r,(t0,t1),ccw=g;t1=t0+(t1-t0)%(2*math.pi);T=[t0+(t1-t0)*k/6 for k in range(6)] if ccw else [t1-(t1-t0)*k/6 for k in range(6)]
+        fine+=[[c[0]+r*math.cos(t),c[1]+r*math.sin(t)] for t in T]
+    n=len(fine);P=[];i=0
+    while i<n:
+        k=6;best=6
+        while i+k<=n:
+            q=[fine[(i+h)%n] for h in range(k+1)];g=arc3(q[0],q[k//2],q[-1])
+            if g and g[1]<3000 and max(abs(math.dist(p,g[0])-g[1]) for p in q)<.03:best=k
+            elif g and k>best+12:break
+            k+=2
+        best=min(best,n-i);P.append([*fine[i],*fine[i+best//2]]);i+=best
+    print('   wave',j,len(P),'arcs')
+    L=Loop(s,f'w{j}_',[[v-(OX,OY)[h%2] for h,v in enumerate(p)] for p in P],[]);k0=len(s.C);L.build();s.C[k0:]=[c for c in s.C[k0:] if c['constraintType']=='COINCIDENT']
+    for e in L.E:s.con('FIX',e[1])
 s.done();cut('Small cover groove cut',s.n,'#grooveDepth',up=True)
 shape('POST','Small cover post',TOP,'1.5 mm',op='ADD');shape('SMALL_RIB','Small cover rib',TOP,'1.3 mm',op='ADD')
 shape('SMALL_WINDOW','Small connector window',TOP,'6.25 mm',up=True,both=True,sq=True);shape('LARGE_WINDOW','Large connector window',TOP,'6.25 mm',up=True,both=True,sq=True)
