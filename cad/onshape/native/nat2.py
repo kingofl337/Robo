@@ -81,7 +81,7 @@ class Loop:
             a,b=E[i],E[(i+1)%n]
             if a[0]=='L'==b[0]:continue
             ta,tb=L.tan(v,a,1),L.tan(v,b,0);cr=lambda q:[(lambda p,r:p[0]*r[1]-p[1]*r[0])(L.tan(q,a,1),L.tan(q,b,0))]
-            if abs(cr(v)[0])<.0015 and L.try_(cr):s.con('TANGENT',a[1],b[1])
+            if abs(cr(v)[0])<.02 and L.try_(cr):s.con('TANGENT',a[1],b[1])
         # straight sides: one side from the bore center, the rest from that side
         for G,k0,dr in((L.H,1,'y'),(L.V,0,'x')):
             G.sort(key=lambda e:abs(v[e[2]+k0]));ref=None
@@ -112,6 +112,67 @@ class Loop:
                     else:fn=lambda q:[L.pt(q,e,1)[ax]];nm=L.pn(e,1)
                     if L.try_(fn):nd+=1;s.dist(nm,ORIGIN,mm(fn(v)[0]),dn) if abs(fn(v)[0])>.002 else s.con('VERTICAL' if ax==0 else 'HORIZONTAL',nm,ORIGIN)
         return L.free,nd
+def ents(P):
+    n=len(P);E=[]
+    for i,a in enumerate(P):
+        b=P[(i+1)%n]
+        if math.dist(a[:2],b[:2])<.004:continue
+        g=arc3(a[:2],a[2:],b[:2]) if len(a)==4 else None
+        E.append(dict(t='A',c=g[0],r=g[1],ccw=g[3],a=a[:2],b=b[:2],m=a[2:]) if g and g[1]<3000 else dict(t='L',a=a[:2],b=b[:2]))
+    return E
+def tang(e,w):
+    if e['t']=='L':d=(e['b'][0]-e['a'][0],e['b'][1]-e['a'][1])
+    else:
+        p=e['b'] if w else e['a'];q=1 if e['ccw'] else -1;d=(-(p[1]-e['c'][1])*q,(p[0]-e['c'][0])*q)
+    h=math.hypot(*d);return d[0]/h,d[1]/h
+def meet(e,f,near):
+    """where two sides cross once the round between them is gone"""
+    if e['t']=='A' and f['t']=='L':return meet(f,e,near)
+    if e['t']==f['t']=='L':
+        d,g=tang(e,1),tang(f,0);q=d[0]*g[1]-d[1]*g[0]
+        if abs(q)<.03:return None
+        w=(f['a'][0]-e['a'][0],f['a'][1]-e['a'][1]);u=(w[0]*g[1]-w[1]*g[0])/q;return (e['a'][0]+u*d[0],e['a'][1]+u*d[1])
+    if e['t']=='L':
+        d=tang(e,1);w=(e['a'][0]-f['c'][0],e['a'][1]-f['c'][1]);b=w[0]*d[0]+w[1]*d[1];q=b*b-(w[0]**2+w[1]**2-f['r']**2)
+        if q<0:return None
+        C=[(e['a'][0]+u*d[0],e['a'][1]+u*d[1]) for u in(-b-q**.5,-b+q**.5)]
+    else:
+        D=math.dist(e['c'],f['c'])
+        if D<1e-6 or D>e['r']+f['r'] or D<abs(e['r']-f['r']):return None
+        a=(e['r']**2-f['r']**2+D*D)/2/D;h=max(e['r']**2-a*a,0)**.5;u=((f['c'][0]-e['c'][0])/D,(f['c'][1]-e['c'][1])/D)
+        C=[(e['c'][0]+a*u[0]-k*h*u[1],e['c'][1]+a*u[1]+k*h*u[0]) for k in(-1,1)]
+    return min(C,key=lambda p:math.dist(p,near))
+def square(P):
+    """take the rounds out of an outline; returns the square outline and the corners to fillet"""
+    E=ents(P);n=len(E);keep=set();rm={}
+    for i in sorted((i for i in range(n) if E[i]['t']=='A'),key=lambda i:E[i]['r']):
+        e,p,q=E[i],E[i-1],E[(i+1)%n]
+        if i in keep or n<4 or e['r']>9 or (i-1)%n in rm or (i+1)%n in rm:continue
+        cr=lambda a,b:abs(a[0]*b[1]-a[1]*b[0])
+        if cr(tang(p,1),tang(e,0))>.02 or cr(tang(e,1),tang(q,0))>.02:continue
+        if any(x['t']=='A' and x['r']<=e['r']*1.02 for x in(p,q)):continue
+        c=meet(p,q,e['m'])
+        if c is None or math.dist(c,e['m'])>max(6*e['r'],1) or math.dist(c,e['m'])>12:continue
+        rm[i]=c;keep|={(i-1)%n,(i+1)%n}
+    for i,c in rm.items():E[i-1]['b']=list(c);E[(i+1)%n]['a']=list(c)
+    out=[]
+    for i,e in enumerate(E):
+        if i in rm:continue
+        if e['t']=='L':out.append(list(e['a']));continue
+        t0,t1=(math.atan2(p[1]-e['c'][1],p[0]-e['c'][0]) for p in(e['a'],e['b']))
+        sw=(t1-t0)%(2*math.pi) if e['ccw'] else -((t0-t1)%(2*math.pi));t=t0+sw/2
+        out.append([*e['a'],e['c'][0]+e['r']*math.cos(t),e['c'][1]+e['r']*math.sin(t)])
+    return out,[(c[0],c[1],E[i]['r']) for i,c in rm.items()]
+def corners(name,ex,C,z):
+    G=[]
+    for x,y,r in sorted(C,key=lambda c:c[2]):
+        if G and r-G[-1][0]<.012:G[-1][1].append((x,y))
+        else:G.append([r,[(x,y)]])
+    print('  corners',name,[(round(r,3),len(p)) for r,p in G])
+    for r,p in G:
+        x='#cornerRadius' if abs(r-3.175)<.012 else mm(r)
+        q='qUnion(['+', '.join(f'qContainsPoint(E, vector({a-OX:.4f}, {b-OY:.4f}, {z:g})*millimeter)' for a,b in p)+'])'
+        feat('fillet',name+(f' corners R{mm(r)[:-3]}'),en('filletType','FilletType','EDGE'),ql('entities',pick(q.replace('(E,','(qOwnedByBody(%s, EntityType.EDGE),'%BODY))),bo('tangentPropagation',True),qu('radius',x));F[-1]['optional']=True
 def outline(sk,loops,circles=(),shift=True):
     eq=[];odd=0;fr=0
     for j,P in enumerate(loops):
@@ -137,37 +198,41 @@ def grid(sk,pts,seen):
 def cut(name,sk,depth,op='REMOVE',up=False,both=False):
     extrude(name,sk,op,depth,opp=not up)
     if both:F[-1]['parameters']+=[bo('hasSecondDirection',True),en('secondDirectionBound','BoundingType','THROUGH_ALL')]
-def fil(name,ex):feat('fillet',name,en('filletType','FilletType','EDGE'),ql('entities',pick('qEdgeConvexityTypeFilter(qAdjacent(qCapEntity(makeId("{{%s}}"), CapType.END, EntityType.FACE), AdjacencyType.EDGE, EntityType.EDGE), EdgeConvexityType.CONCAVE)'%ex)),bo('tangentPropagation',True),qu('radius','#floorRadius'))
+def fil(name,ex):feat('fillet',name,en('filletType','FilletType','EDGE'),ql('entities',pick('qEdgeConvexityTypeFilter(qAdjacent(qParallelPlanes(qCreatedBy(makeId("{{%s}}"), EntityType.FACE), vector(0, 0, 1), true), AdjacencyType.EDGE, EntityType.EDGE), EdgeConvexityType.CONCAVE)'%ex)),bo('tangentPropagation',True),qu('radius','#floorRadius'))
 def avar(n,x,d=''):feat('assignVariable','###name = #value',en('mode','VariableMode','ASSIGNED'),en('variableType','VariableType','ANGLE'),st('name',n),qu('angleValue',x),st('description',d))
 var('pocketDepth','11.5 mm','Main pockets, from the ribbed face');var('floorRadius','0.03125 in','Corner radius at pocket floors')
+var('cornerRadius','0.125 in','Usual corner radius in the pockets')
 var('middleFloor','8 mm','Middle area height above the cover face');var('bayTop','5.25 mm','Tall standoff tops above the cover face');var('bayFloor','2 mm','Electronics bay floor above the cover face')
 var('grooveDepth','1.6 mm','Seal groove depth');var('coverCircle','4.35 in','Gearbox cover screw circle');var('coverCircle2','4.815 in','Circle for the two outer cover screws');avar('coverTurn','0.8 deg','Turn of the cover screw pattern')
 RIB='Ribbed face';cplane(RIB,TOP,'#thick');cplane('Middle floor',TOP,'#middleFloor');cplane('Standoff tops',TOP,'#bayTop');cplane('Bay floor',TOP,'#bayFloor');cplane('Six-hole pocket floor',TOP,'4 mm');cplane('Square seat floor',TOP,'11.3 mm')
 cplane('Tab slope start',RIGHT,'63.07 mm',True)
-def shape(key,name,plane,depth,split=False,fillet=False,**k):
+def shape(key,name,plane,depth,split=False,fillet=False,sq=False,**k):
     h=SH[key];P=h['P'];sets=[(name,P)]
     if split:
         rect=[p for p in P if len(p)==8 and sum(len(q)==4 for q in p)==4 and all(min(abs(p[i][0]-p[(i+1)%8][0]),abs(p[i][1]-p[(i+1)%8][1]))<.003 for i in range(8) if len(p[i])==2)]
         rest=[p for p in P if p not in rect];sets=[(name+', rectangular',rect),(name+', shaped',rest)] if rect and rest else sets
     for nm,L in sets:
+        C=[]
+        if sq:R_=[square(p) for p in L];L=[a for a,_ in R_];C=[c for _,b in R_ for c in b]
         s=Sk(nm,planeq(plane) if isinstance(plane,str) else plane);outline(s,L,h['C']);s.done();cut(nm+(' cut' if k.get('op','REMOVE')=='REMOVE' else ' body'),nm,depth,**k)
+        if C:corners(nm,nm+' cut',C,h['z']-h['depth']+.4 if h['key'] not in('SMALL_WINDOW','LARGE_WINDOW') else 1.0)
         if fillet:fil(nm+' floor radius',nm+' cut')
 shape('TAB_STEP','Tab step',RIB,'1.3 mm')
 s=Sk('Tab slope',planeq('Tab slope start'));outline(s,[[[p[0]-OY,p[1]] for p in SH['TAB_SLOPE']['P'][0]]],shift=False);s.done();cut('Tab slope cut',s.n,'480 mm')
 shape('TAB_NOTCH','Tab notches',TOP,'6.5 mm',up=True)
-shape('SUNK','Middle area',RIB,'#thick - #middleFloor')
-shape('DEEP','Main pockets',RIB,'#pocketDepth',split=True,fillet=True)
-shape('COVER_POCKETS','Small cover pockets',RIB,'9.2 mm',split=True,fillet=True)
-shape('BAY','Electronics bay',RIB,'#thick - #bayTop')
-shape('BAY_FLOOR','Electronics bay floor','Standoff tops','#bayTop - #bayFloor',fillet=True)
+shape('SUNK','Middle area',RIB,'#thick - #middleFloor',sq=True)
+shape('DEEP','Main pockets',RIB,'#pocketDepth',split=True,fillet=True,sq=True)
+shape('COVER_POCKETS','Small cover pockets',RIB,'9.2 mm',split=True,fillet=True,sq=True)
+shape('BAY','Electronics bay',RIB,'#thick - #bayTop',sq=True)
+shape('BAY_FLOOR','Electronics bay floor','Standoff tops','#bayTop - #bayFloor',fillet=True,sq=True)
 shape('STANDOFFS','Tall standoffs','Bay floor','#bayTop - #bayFloor',op='ADD',up=True)
 shape('LOW_STANDOFFS','Low standoffs','Bay floor','2.25 mm',op='ADD',up=True)
-shape('SIX_POCKETS','Six-hole pockets','Middle floor','4 mm',split=True,fillet=True)
-shape('PLAIN_POCKETS','Plain pockets','Middle floor','5.85 mm',fillet=True)
-shape('END_POCKETS','End pockets',RIB,'10.5 mm',split=True,fillet=True)
-shape('GEARBOX','Gearbox recess',RIB,'9.6 mm',fillet=True)
+shape('SIX_POCKETS','Six-hole pockets','Middle floor','4 mm',split=True,fillet=True,sq=True)
+shape('PLAIN_POCKETS','Plain pockets','Middle floor','5.85 mm',fillet=True,sq=True)
+shape('END_POCKETS','End pockets',RIB,'10.5 mm',split=True,fillet=True,sq=True)
+shape('GEARBOX','Gearbox recess',RIB,'9.6 mm',fillet=True,sq=True)
 shape('HOLE_SEATS','Six-hole seats','Six-hole pocket floor','0.5 mm')
-shape('SQUARE_SEAT','Square seat',RIB,'1.5 mm')
+shape('SQUARE_SEAT','Square seat',RIB,'1.5 mm',sq=True)
 shape('SEAT_GROOVE','Square seat ring groove','Square seat floor','#grooveDepth')
 shape('RIM_GROOVE','Gearbox rim groove',RIB,'#grooveDepth')
 shape('LONG_GROOVE','Long cover groove',TOP,'#grooveDepth',up=True)
@@ -179,7 +244,7 @@ for j,o in enumerate(SH['SMALL_GROOVE']['S']):
     s.con('FIX',f'w{j}')
 s.done();cut('Small cover groove cut',s.n,'#grooveDepth',up=True)
 shape('POST','Small cover post',TOP,'1.5 mm',op='ADD');shape('SMALL_RIB','Small cover rib',TOP,'1.3 mm',op='ADD')
-shape('SMALL_WINDOW','Small connector window',TOP,'6.25 mm',up=True,both=True);shape('LARGE_WINDOW','Large connector window',TOP,'6.25 mm',up=True,both=True)
+shape('SMALL_WINDOW','Small connector window',TOP,'6.25 mm',up=True,both=True,sq=True);shape('LARGE_WINDOW','Large connector window',TOP,'6.25 mm',up=True,both=True,sq=True)
 # ------------------------------------------------------------ holes
 TH={'T4_40':('#4','40 tpi (UNC)',40,.089,.112),'T8_32':('#8','32 tpi (UNC)',32,.136,.164),'T10_32':('#10','32 tpi (UNF)',32,.159,.19),'T3_8_16':('3/8','16 tpi (UNC)',16,.3125,.375)}
 def tapped(key,name,custom=None):
