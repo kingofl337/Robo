@@ -22,7 +22,8 @@ The outlines are in the script, so change an outline there and not in the sketch
 | 3/8-16 | Square seat | Measured 7.92 mm |
 | 4-40 | Cover, standoff and antenna screws | Cover screw holes measured 2.28 mm. The antenna screws are a guess |
 | 10-32 | Ten-hole grid, rail, edge, pad and antenna holes | Guess |
-| 8-32 | Six holes, and four around the 19 mm bore | Guess from the scans |
+| 8-32 | Four around the 19 mm bore | Guess from the scans |
+| 6-32 | Six holes | Set in the Onshape script, not confirmed on the part |
 
 ## Use in another document
 
