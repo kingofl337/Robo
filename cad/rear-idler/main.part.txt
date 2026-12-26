@@ -4,8 +4,8 @@ part "Rear idler wheel" {
   color "#3a3a3d"
   made by print
 
-  // Measured: 6.2140 and 6.1765 inches on two wheels.
-  param od = 6.195 inch in 6.1..6.3 inch "Outside diameter"
+  // Measured on the smooth part, beside the ribs.
+  param body_d = 6.1765 inch in 6.1..6.3 inch "Smooth diameter, beside the ribs"
   param width = 1.627 inch in 1.5..1.7 inch "Tread width"
   param hub_width = 1.25 inch in 1..1.627 inch "Width at the hub"
   // Flush with the rim on the back face and dished on the front face.
@@ -24,8 +24,9 @@ part "Rear idler wheel" {
   param rib_length = 31.5 mm in 20..41 mm "Tread rib length"
   // Measured by depth rod.
   param rib_height = 0.053 inch in 0.03..0.08 inch "Tread rib height"
+  let od = body_d + 2 * rib_height
 
-  sketch blank on xy { disc = circle(d: od - 2 * rib_height) }
+  sketch blank on xy { disc = circle(d: body_d) }
   wheel = extrude(blank, width)
 
   // Traced from a straight-down photo of the front face; one outline fits all 18.
@@ -42,7 +43,7 @@ part "Rear idler wheel" {
   bore_cut = cut(bore_plan, depth: width + 2 mm)
 
   // rough: pocket outline scaled from photos. Shown on both faces.
-  let pocket_out = 75.2 mm
+  let pocket_out = 76.4 mm
   let pocket_in = 64.4 mm
   let divider = 1.8 mm
   sketch front_pockets_plan on xy(width) {
@@ -54,7 +55,7 @@ part "Rear idler wheel" {
   }
   back_pockets = cut(back_pockets_plan, depth: pocket_depth)
 
-  // Raised ribs across the tread. The outside diameter is taken over the ribs.
+  // Raised ribs across the tread. They stand on the smooth diameter.
   sketch tread_plan on xy((width - rib_length) / 2) {
     ribs = spin(rect(rib_height + 2 mm, rib_width, center: [od / 2 - rib_height / 2 - 1 mm, 0], corner: 0.3 mm) & circle(d: od), count: rib_count)
   }
