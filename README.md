@@ -132,3 +132,5 @@ The gearbox rim template (`12-gearbox-rim-v5`) with the tall 19 mm plug came out
 Gauge A read 0 in both windows. The long cover screw rows are 66.42 mm apart, within about 0.1 mm, and the 28 mm bore is in line with the screw nearest to it. That confirms the scale across the plate, which had been the biggest open question. The rows are not at 2.600 or 2.625 in.
 
 Gauges B, C and D were reported OK, which supports six-hole spacing of 26.16 x 38.10 mm, port spacing of 45.64 and 42.50 mm, and the last tab hole 4.000 in along from the 28 mm bore. The four screws around the 19 mm bore and the size of the six holes are still unchecked, because broken studs are in them.
+
+The ten-hole end and small cover templates looked good on the plate, 26 December. Both ends and the middle are now checked against the real plate. Still unchecked: the four screws around the 19 mm bore, the size of the six holes, thread sizes and some depths.

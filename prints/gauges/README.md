@@ -47,7 +47,7 @@ Gauges A to D: set the cones in the holes, then stand the matching slider in the
 
 A reading is good to about 0.1 mm.
 
-**Readings so far, 25 December:** gauge A read 0 in both windows. Gauges B, C and D were reported OK. F and G could not be used, because broken studs are still in those holes.
+**Readings so far, 25 December:** gauge A read 0 in both windows. Gauges B, C and D were reported OK. F and G could not be used, because broken studs are still in those holes. The far end templates looked good, 26 December.
 
 ## 2. Far end templates, print next
 
