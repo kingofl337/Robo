@@ -33,3 +33,9 @@ The wheel is a separate part from the metal hub. Its bore has 20 slots running t
 - Caliper reading on the hub area: 1.8785 in (47.71 mm). It looks like the solid ring around the bore, out to the inner ends of the spoke openings. To be confirmed.
 - Scaled from that photo, not measured: slot bottoms about 39.5 mm across, tooth tips about 36.4 mm across, slots about 2.7 mm wide and 1.5 mm deep.
 - This replaces the earlier idea that the 20 notches belong only to the retaining nut.
+
+## Bearing
+
+A loose bearing the axle rides on. Outside diameter reads 1.3120 in. It has a woven fabric seal.
+
+Likely B540DD (MS27646-40): bore 0.8750, outside 1.3125, outer ring width 0.250, inner ring width 0.281 in. The bore scales to about 0.88 in from the photo. The bore and widths still need measuring.
