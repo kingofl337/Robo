@@ -22,8 +22,8 @@ part "Rear idler wheel" {
   param rib_count: count = 32 in 20..40 "Tread ribs"
   param rib_width = 3.8 mm in 1.5..6 mm "Tread rib width"
   param rib_length = 31.5 mm in 20..41 mm "Tread rib length"
-  // Measured by depth rod.
-  param rib_height = 0.053 inch in 0.03..0.08 inch "Tread rib height"
+  // Measured, approximate. An earlier depth rod reading gave 0.053 inches.
+  param rib_height = 0.07 inch in 0.03..0.1 inch "Tread rib height"
   let od = body_d + 2 * rib_height
 
   sketch blank on xy { disc = circle(d: body_d) }

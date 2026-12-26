@@ -7,7 +7,7 @@ Readings from the user's caliper photos, 26 December 2026. Inches.
 | Outside diameter, wheel 1 (open bearing in the hub) | 6.2140 |
 | Smooth diameter beside the ribs, wheel 2 (square block in the hub) | 6.1765 |
 | Width | 1.6270 |
-| Tread rib height, by depth rod | 0.0530 |
+| Tread rib height | about 0.07, replaces a depth rod reading of 0.0530 |
 
 Counted from the photos: 18 rim pockets and 18 curved spokes on each wheel.
 

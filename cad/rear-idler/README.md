@@ -5,10 +5,10 @@ Not ready to print as a finished part. For looking at and checking only.
 | Size | Value | Where from |
 |---|---|---|
 | Smooth diameter, beside the ribs | 6.1765 in | Measured |
-| Outside diameter, over the ribs | 6.2825 in | Smooth diameter plus two rib heights |
+| Outside diameter, over the ribs | 6.3165 in | Smooth diameter plus two rib heights |
 | Tread width | 1.627 in | Measured |
 | Width at the hub | 1.25 in | Measured |
-| Tread rib height | 0.053 in | Measured |
+| Tread rib height | 0.07 in | Measured, approximate |
 | Spokes, 18 | Outline | Traced from a straight-down photo |
 | Bore splines, 20 slots | 36.4 and 39.6 mm across, slot 2.7 mm | Scaled from photos |
 | Rim pockets, 18 a side | Outline | Scaled from photos |
