@@ -19,13 +19,13 @@ part "Rear idler wheel" {
   param dish_out = 62 mm in 50..63 mm "Dish, radius where it meets the rim"
   // rough: placeholders, not measured.
   param pocket_depth = 16 mm in 5..19 mm "Rim pocket depth, each side"
-  param groove_count: count = 30 in 20..40 "Tread grooves"
-  param groove_width = 3 mm in 1.5..6 mm "Tread groove width"
-  param groove_length = 30 mm in 20..41 mm "Tread groove length"
+  param rib_count: count = 32 in 20..40 "Tread ribs"
+  param rib_width = 3.8 mm in 1.5..6 mm "Tread rib width"
+  param rib_length = 31.5 mm in 20..41 mm "Tread rib length"
   // Measured by depth rod.
-  param groove_depth = 0.053 inch in 0.03..0.08 inch "Tread groove depth"
+  param rib_height = 0.053 inch in 0.03..0.08 inch "Tread rib height"
 
-  sketch blank on xy { disc = circle(d: od) }
+  sketch blank on xy { disc = circle(d: od - 2 * rib_height) }
   wheel = extrude(blank, width)
 
   // Traced from a straight-down photo of the front face; one outline fits all 18.
@@ -42,7 +42,7 @@ part "Rear idler wheel" {
   bore_cut = cut(bore_plan, depth: width + 2 mm)
 
   // rough: pocket outline scaled from photos. Shown on both faces.
-  let pocket_out = 76.6 mm
+  let pocket_out = 75.2 mm
   let pocket_in = 64.4 mm
   let divider = 1.8 mm
   sketch front_pockets_plan on xy(width) {
@@ -54,8 +54,9 @@ part "Rear idler wheel" {
   }
   back_pockets = cut(back_pockets_plan, depth: pocket_depth)
 
-  sketch tread_plan on xy((width + groove_length) / 2) {
-    grooves = spin(rect(4 mm, groove_width, center: [od / 2 - groove_depth + 2 mm, 0]), count: groove_count)
+  // Raised ribs across the tread. The outside diameter is taken over the ribs.
+  sketch tread_plan on xy((width - rib_length) / 2) {
+    ribs = spin(rect(rib_height + 2 mm, rib_width, center: [od / 2 - rib_height / 2 - 1 mm, 0], corner: 0.3 mm) & circle(d: od), count: rib_count)
   }
-  tread = cut(tread_plan, depth: groove_length)
+  tread = extrude(tread_plan, rib_length)
 }
