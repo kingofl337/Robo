@@ -1,0 +1,61 @@
+partdown 3
+part "Rear idler wheel" {
+  material "TPU 95A"
+  color "#3a3a3d"
+  made by print
+
+  // Measured: 6.2140 and 6.1765 inches on two wheels.
+  param od = 6.195 inch in 6.1..6.3 inch "Outside diameter"
+  param width = 1.627 inch in 1.5..1.7 inch "Tread width"
+  param hub_width = 1.25 inch in 1..1.627 inch "Width at the hub"
+  // Flush with the rim on the back face and dished on the front face.
+  let dish = width - hub_width
+  // rough: the next three are scaled from photos.
+  param spline_tip_d = 36.4 mm in 35..38 mm "Bore, across the tooth tips"
+  param spline_root_d = 39.6 mm in 38..42 mm "Bore, across the slot bottoms"
+  param slot_width = 2.7 mm in 2..3.5 mm "Bore slot width"
+  // rough: the dish is drawn as a straight slope from the hub to the rim.
+  param dish_in = 27 mm in 24..40 mm "Dish, radius where the slope starts"
+  param dish_out = 62 mm in 50..63 mm "Dish, radius where it meets the rim"
+  // rough: placeholders, not measured.
+  param pocket_depth = 16 mm in 5..19 mm "Rim pocket depth, each side"
+  param groove_count: count = 30 in 20..40 "Tread grooves"
+  param groove_width = 3 mm in 1.5..6 mm "Tread groove width"
+  param groove_length = 30 mm in 20..41 mm "Tread groove length"
+  // Measured by depth rod.
+  param groove_depth = 0.053 inch in 0.03..0.08 inch "Tread groove depth"
+
+  sketch blank on xy { disc = circle(d: od) }
+  wheel = extrude(blank, width)
+
+  // Traced from a straight-down photo of the front face; one outline fits all 18.
+  sketch spokes on xy(width + 1 mm) { gaps = spin(spline([[-59.35 mm, 12.98 mm], [-59.35 mm, 17.04 mm], [-58.08 mm, 21.55 mm], [-55.60 mm, 25.39 mm], [-52.00 mm, 27.51 mm], [-47.28 mm, 28.55 mm], [-41.88 mm, 29.15 mm], [-36.94 mm, 28.26 mm], [-32.89 mm, 26.01 mm], [-29.75 mm, 22.41 mm], [-27.51 mm, 17.54 mm], [-26.17 mm, 13.04 mm], [-25.01 mm, 9.21 mm], [-25.37 mm, 7.18 mm], [-26.94 mm, 6.14 mm], [-28.88 mm, 7.40 mm], [-32.47 mm, 10.77 mm], [-36.96 mm, 13.92 mm], [-41.45 mm, 15.63 mm], [-46.85 mm, 15.48 mm], [-51.35 mm, 14.12 mm], [-54.95 mm, 12.00 mm], [-57.42 mm, 11.09 mm], [-59.00 mm, 11.40 mm]]), count: 18) }
+  gaps = cut(spokes, depth: width + 2 mm)
+
+  sketch dish_half on xz { slope = polygon([[0, width + 1 mm], [dish_out, width + 1 mm], [dish_out, width], [dish_in, hub_width], [0, hub_width]]) }
+  dish_cut = cut(dish_half, axis: y)
+
+  sketch bore_plan on xy(width + 1 mm) {
+    slots = spin(slot(from: [spline_tip_d / 2 - 2 mm, 0], to: [spline_root_d / 2 - slot_width / 2, 0], width: slot_width), count: 20)
+    bore = circle(d: spline_tip_d) + slots
+  }
+  bore_cut = cut(bore_plan, depth: width + 2 mm)
+
+  // rough: pocket outline scaled from photos. Shown on both faces.
+  let pocket_out = 76.6 mm
+  let pocket_in = 64.4 mm
+  let divider = 1.8 mm
+  sketch front_pockets_plan on xy(width) {
+    pockets = offset(offset(circle(r: pocket_out) - circle(r: pocket_in) - spin(turn(rect(40 mm, divider, center: [pocket_out - 10 mm, 0]), 13 deg), count: 18), -2.5 mm), 2.5 mm)
+  }
+  front_pockets = cut(front_pockets_plan, depth: pocket_depth)
+  sketch back_pockets_plan on xy(pocket_depth) {
+    pockets = offset(offset(circle(r: pocket_out) - circle(r: pocket_in) - spin(turn(rect(40 mm, divider, center: [pocket_out - 10 mm, 0]), 13 deg), count: 18), -2.5 mm), 2.5 mm)
+  }
+  back_pockets = cut(back_pockets_plan, depth: pocket_depth)
+
+  sketch tread_plan on xy((width + groove_length) / 2) {
+    grooves = spin(rect(4 mm, groove_width, center: [od / 2 - groove_depth + 2 mm, 0]), count: groove_count)
+  }
+  tread = cut(tread_plan, depth: groove_length)
+}
