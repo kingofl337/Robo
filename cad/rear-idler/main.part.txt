@@ -10,10 +10,14 @@ part "Rear idler wheel" {
   param hub_width = 1.25 inch in 1..1.627 inch "Width at the hub"
   // Flush with the rim on the back face and dished on the front face.
   let dish = width - hub_width
-  // rough: the next three are scaled from photos.
-  param spline_tip_d = 36.4 mm in 35..38 mm "Bore, across the tooth tips"
-  param spline_root_d = 39.6 mm in 38..42 mm "Bore, across the slot bottoms"
-  param slot_width = 2.7 mm in 2..3.5 mm "Bore slot width"
+  // Measured.
+  param spline_tip_d = 1.397 inch in 1.35..1.45 inch "Splines, small diameter"
+  param spline_root_d = 1.573 inch in 1.5..1.65 inch "Splines, large diameter"
+  // rough: slot widths are scaled from photos. The slots narrow toward the bottom.
+  param slot_open = 2.8 mm in 2..3.8 mm "Bore slot width at the opening"
+  param slot_floor = 2.3 mm in 1.5..3.5 mm "Bore slot width at the bottom"
+  // To be set from the test rings.
+  param fit_gap = 0.01 inch in 0..0.03 inch "Spline clearance, across the diameter"
   // rough: the dish is drawn as a straight slope from the hub to the rim.
   param dish_in = 27 mm in 24..40 mm "Dish, radius where the slope starts"
   param dish_out = 62 mm in 50..63 mm "Dish, radius where it meets the rim"
@@ -36,9 +40,11 @@ part "Rear idler wheel" {
   sketch dish_half on xz { slope = polygon([[0, width + 1 mm], [dish_out, width + 1 mm], [dish_out, width], [dish_in, hub_width], [0, hub_width]]) }
   dish_cut = cut(dish_half, axis: y)
 
+  let tip_r = (spline_tip_d + fit_gap) / 2
+  let root_r = (spline_root_d + fit_gap) / 2
   sketch bore_plan on xy(width + 1 mm) {
-    slots = spin(slot(from: [spline_tip_d / 2 - 2 mm, 0], to: [spline_root_d / 2 - slot_width / 2, 0], width: slot_width), count: 20)
-    bore = circle(d: spline_tip_d) + slots
+    slots = spin(polygon([[tip_r - 1.5 mm, -(slot_open + fit_gap) / 2 - 0.17 mm], [root_r, -(slot_floor + fit_gap) / 2], [root_r, (slot_floor + fit_gap) / 2], [tip_r - 1.5 mm, (slot_open + fit_gap) / 2 + 0.17 mm]]), count: 20)
+    bore = circle(r: tip_r) + slots
   }
   bore_cut = cut(bore_plan, depth: width + 2 mm)
 
