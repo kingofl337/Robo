@@ -39,3 +39,7 @@ The wheel is a separate part from the metal hub. Its bore has 20 slots running t
 A loose bearing the axle rides on. Outside diameter reads 1.3120 in. It has a woven fabric seal.
 
 Inner ring width reads 0.2805 in. It is a B540DD (MS27646-40), confirmed by the user on 26 December 2026: bore 0.8750, outside 1.3125, outer ring width 0.250, inner ring width 0.281 in.
+
+## How the wheel is held
+
+A spring clip keeps the wheel on the splined hub. The special socket is only for the bearings inside the hub.
