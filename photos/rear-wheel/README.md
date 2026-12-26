@@ -25,3 +25,11 @@ An idler. The wheel turns on bearings around a fixed axle. Seen in the 26 Decemb
 - The bearings look rusty on the square side.
 
 Rough sizes scaled from photos, not measured: nut outside 42 to 45 mm, across the inside of its teeth 35 to 37 mm, axle thread 24 to 25 mm, wide bore 19 to 20 mm.
+
+## Bare wheel
+
+The wheel is a separate part from the metal hub. Its bore has 20 slots running through it, and it slides onto the matching metal hub, which carries the bearings.
+
+- Caliper reading on the hub area: 1.8785 in (47.71 mm). It looks like the solid ring around the bore, out to the inner ends of the spoke openings. To be confirmed.
+- Scaled from that photo, not measured: slot bottoms about 39.5 mm across, tooth tips about 36.4 mm across, slots about 2.7 mm wide and 1.5 mm deep.
+- This replaces the earlier idea that the 20 notches belong only to the retaining nut.
