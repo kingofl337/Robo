@@ -1,31 +1,31 @@
-# MK1 side plate for Onshape
+# MK1 side plate in Onshape
 
-**Out of date. Don't use this version yet.** It draws the plate from before the flatbed scans, with many holes and outlines several millimeters off. A new script will follow once the templates confirm the dimensions.
+`mk1-side-plate.fs` draws the plate in Onshape from the model the check gauges confirmed. Built and checked in Onshape on 26 December with library version 3149: 47 features, no errors, one part, 315,476 mm3, which is the volume the source model predicts.
 
-`mk1-side-plate.fs` is an Onshape FeatureScript. It draws the plate from sketches, extrudes, cuts and fillets, with the dimensions editable in the feature dialog.
-
-## Use it
-
-1. In an Onshape document, click **+** at the bottom left and choose **Create Feature Studio**.
-2. Delete what is in it, paste in the whole of `mk1-side-plate.fs`, and click **Commit**.
-3. If the first two lines are flagged, put back the two lines Onshape wrote there (`FeatureScript ...;` and `import(...)`) and keep the rest.
-4. In a Part Studio, open **Add custom features** at the right end of the toolbar, pick this document, and add the features.
+**Not ready to cut.** Thread sizes and some depths are still guesses.
 
 ## Features
 
-- **MK1 side plate** draws the whole plate in one step.
-- **MK1 stage 1** to **stage 6** draw the same plate in stages: blank, ribbed-side pockets, gearbox, standoffs, cover side and square seat, holes. Add them in order. Your own features can go between them.
+| Feature | What it does |
+|---|---|
+| MK1 shape | Draws one of 29 shapes from its own sketch. Add them in number order. Depth and floor radius can be changed. |
+| MK1 holes | Adds one of 18 groups of same-size holes, each from its own sketch, with Onshape's own Hole feature. Thread and blind depth can be changed. |
+| MK1 side plate | Draws everything in one feature. Not yet tried in Onshape. |
 
-Use one or the other, not both in the same Part Studio.
+The outlines are in the script, so change an outline there and not in the sketch.
 
-"Keep the sketches" leaves every sketch in place, for use in your own features.
+## Threads
 
-## What changes from the dialog, and what doesn't
+| Thread | Holes | Basis |
+|---|---|---|
+| None, bored 5 mm | 6 tab holes | Measured |
+| 3/8-16 | Square seat | Measured 7.92 mm |
+| 4-40 | Cover, standoff and antenna screws | Cover screw holes measured 2.28 mm. The antenna screws are a guess |
+| 10-32 | Ten-hole grid, rail, edge, pad and antenna holes | Guess |
+| 8-32 | Six holes, and four around the 19 mm bore | Guess from the scans |
 
-Depths, heights, hole sizes, bores, hole spacings and the corner radius of the straight-sided pockets are in the dialog. The outlines of the odd-shaped pockets, the ribs in the gearbox and the seal groove paths are lists of points near the top of the script.
+## Use in another document
 
-## Checks
-
-The script's steps were rebuilt in another CAD tool and matched the plate model: 333,448 against 333,447 cubic mm, with no difference on 86 slices. It has not been run in Onshape itself.
-
-Many positions are still scaled from photos. Not ready to cut.
+1. Create a Feature Studio, replace its contents with `mk1-side-plate.fs`, and commit.
+2. In an empty Part Studio, open the custom feature menu at the end of the toolbar.
+3. Add MK1 shape 01 to 29, then MK1 holes 01 to 18.
