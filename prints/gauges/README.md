@@ -47,9 +47,15 @@ Gauges A to D: set the cones in the holes, then stand the matching slider in the
 
 A reading is good to about 0.1 mm.
 
-**Readings so far, 25 December:** gauge A read 0 in both windows.
+**Readings so far, 25 December:** gauge A read 0 in both windows. Gauges B, C and D were reported OK. F and G could not be used, because broken studs are still in those holes.
 
-## 2. Templates plate
+## 2. Far end templates, print next
+
+`00-far-end-templates.step`: the ten-hole end and small cover templates with two 4.25 pins, about 234 x 119 mm. Also needs the 7.92 pin and a 2.28 pin.
+
+![Far end templates in use](far-end-in-use.png)
+
+## 3. All templates plate
 
 `00-templates-one-plate-v4.step`: five templates and one 2.28 pin (the rim template is in its own file above), about 340 x 340 mm. No room for a brim. A triangle beside a hole marks a position that did not come out round or is uncertain.
 
