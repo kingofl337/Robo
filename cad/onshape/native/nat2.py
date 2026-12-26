@@ -170,6 +170,7 @@ def meet(e,f,near):
         a=(e['r']**2-f['r']**2+D*D)/2/D;h=max(e['r']**2-a*a,0)**.5;u=((f['c'][0]-e['c'][0])/D,(f['c'][1]-e['c'][1])/D)
         C=[(e['c'][0]+a*u[0]-k*h*u[1],e['c'][1]+a*u[1]+k*h*u[0]) for k in(-1,1)]
     return min(C,key=lambda p:math.dist(p,near))
+KEEP=[(506,70),(512.6,70)]  # squaring these would break through a thin wall
 def square(P):
     """take the rounds out of an outline; returns the square outline and the corners to fillet"""
     E=ents(P);n=len(E);keep=set();rm={}
@@ -180,6 +181,7 @@ def square(P):
         if cr(tang(p,1),tang(e,0))>.02 or cr(tang(e,1),tang(q,0))>.02:continue
         if any(x['t']=='A' and x['r']<=e['r']*1.02 for x in(p,q)):continue
         c=meet(p,q,e['m'])
+        if c is not None and any(math.dist(c,k)<1.2 for k in KEEP):continue
         if c is None or math.dist(c,e['m'])>max(6*e['r'],1) or math.dist(c,e['m'])>12:continue
         rm[i]=c;keep|={(i-1)%n,(i+1)%n}
     for i,c in rm.items():E[i-1]['b']=list(c);E[(i+1)%n]['a']=list(c)
@@ -250,7 +252,10 @@ def shape(key,name,plane,depth,split=False,fillet=False,sq=False,**k):
         C=[];L=[pts_(ents(p)) for p in L]
         if sq:R_=[square(p) for p in L];L=[a for a,_ in R_];C=[c for _,b in R_ for c in b]
         s=Sk(nm,planeq(plane) if isinstance(plane,str) else plane);outline(s,L,h['C']);s.done();cut(nm+(' cut' if k.get('op','REMOVE')=='REMOVE' else ' body'),nm,depth,**k)
-        if C:corners(nm,nm+' cut',C,h['z']-h['depth']+.4 if h['key'] not in('SMALL_WINDOW','LARGE_WINDOW') else 1.0)
+        zc=h['z']-h['depth']+.4 if h['key'] not in('SMALL_WINDOW','LARGE_WINDOW') else 1.0
+        if key=='GEARBOX':
+            for (_,b),w in zip(R_,('outer','hub')):corners(nm+' '+w,'',b,zc)
+        elif C:corners(nm,'',C,zc)
         if fillet:fil(nm+' floor radius',nm+' cut')
 shape('TAB_STEP','Tab step',RIB,'1.3 mm')
 s=Sk('Tab slope',planeq('Tab slope start'));outline(s,[[[p[0]-OY,p[1]] for p in SH['TAB_SLOPE']['P'][0]]],shift=False);s.done();cut('Tab slope cut',s.n,'480 mm')
